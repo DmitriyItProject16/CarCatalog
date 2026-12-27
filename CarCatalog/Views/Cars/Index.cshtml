@@ -61,7 +61,13 @@
                 }
             </select>
         </div>
-        <p class="muted">Найдено: @Model.Total.ToString("N0")</p>
+        <div class="results-bar">
+            <p class="muted">Найдено: @Model.Total.ToString("N0")</p>
+            @if (Model.Total > 0)
+            {
+                <a class="button" asp-action="Export" asp-all-route-data="@f.ToRoute(1)">Скачать JSON</a>
+            }
+        </div>
         @if (Model.Total == 0)
         {
             <div class="empty inline">
