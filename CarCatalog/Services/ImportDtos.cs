@@ -19,6 +19,13 @@ public record EntryDto(
 /// <summary>Файл-объект: список записей внутри data либо одна запись.</summary>
 public record EnvelopeDto(List<EntryDto>? Data);
 
+public record ExportMarkDto(
+    string Id,
+    string Name,
+    string? CyrillicName,
+    string? Country,
+    List<ModelDto> Models);
+
 public record ModelDto(
     string? Id,
     string? Name,

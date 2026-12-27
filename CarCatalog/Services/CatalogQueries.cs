@@ -40,6 +40,51 @@ public class CatalogQueries(CatalogDbContext db)
             await ChoicesAsync(db.Cars.Select(c => c.Drive)));
     }
 
+    public async Task<List<ExportMarkDto>> ExportAsync(CatalogFilter f, CancellationToken ct = default)
+    {
+        if (f.Mark is null || (f.Model is not null && !await db.Models.AnyAsync(m => m.Id == f.Model && m.MarkId == f.Mark, ct)))
+            f.Model = null;
+
+        var cars = await Sort(Filter(CarsWithPath, f), f.Sort).ToListAsync(ct);
+        return cars
+            .GroupBy(c => c.Configuration.Generation.Model.Mark.Id)
+            .Select(markGroup =>
+            {
+                var mark = markGroup.First().Configuration.Generation.Model.Mark;
+                var models = markGroup
+                    .GroupBy(c => c.Configuration.Generation.Model.Id)
+                    .Select(modelGroup =>
+                    {
+                        var model = modelGroup.First().Configuration.Generation.Model;
+                        var generations = modelGroup
+                            .GroupBy(c => c.Configuration.Generation.Id)
+                            .Select(genGroup =>
+                            {
+                                var gen = genGroup.First().Configuration.Generation;
+                                var configurations = genGroup
+                                    .GroupBy(c => c.Configuration.Id)
+                                    .Select(cfgGroup =>
+                                    {
+                                        var cfg = cfgGroup.First().Configuration;
+                                        var modifications = cfgGroup
+                                            .Select(c => new ModificationDto(
+                                                c.Id, c.Name, c.TrimName, c.PriceFrom, c.PriceTo,
+                                                c.ReadOptions(), c.ReadSpecs()))
+                                            .ToList();
+                                        return new ConfigurationDto(cfg.Id, cfg.Name, cfg.BodyType, modifications);
+                                    })
+                                    .ToList();
+                                return new GenerationDto(gen.Id, gen.Name, gen.YearFrom, gen.YearTo, configurations);
+                            })
+                            .ToList();
+                        return new ModelDto(model.Id, model.Name, model.CyrillicName, model.Class, model.YearFrom, model.YearTo, generations);
+                    })
+                    .ToList();
+                return new ExportMarkDto(mark.Id, mark.Name, mark.CyrillicName, mark.Country, models);
+            })
+            .ToList();
+    }
+
     public async Task<ModelListViewModel> ListModelsAsync(ModelFilter f)
     {
         var all = await db.Models
