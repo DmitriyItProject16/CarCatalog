@@ -1,0 +1,87 @@
+@model ImportViewModel
+@{
+    ViewData["Title"] = "Импорт";
+    ViewData["Nav"] = "import";
+}
+<div class="narrow">
+    <h1>Импорт</h1>
+    <p>Можно загрузить полный список марок и моделей, а характеристики добавить позже: они привяжутся по id модели. Записи с известным id обновятся, остальные добавятся. Ничего не удаляется.</p>
+
+    @if (Model.Error is not null)
+    {
+        <div class="notice error" role="alert"><strong>Импорт не выполнен, каталог не изменён.</strong> @Model.Error</div>
+    }
+    @if (Model.Result is { } r)
+    {
+        <div class="notice ok" role="status">
+            <strong>Файл «@Model.FileName» загружен.</strong>
+            <dl class="totals">
+                <div><dt>Марок</dt><dd>@r.Marks.ToString("N0")</dd><dd class="sub">новых: @r.NewMarks.ToString("N0")</dd></div>
+                <div><dt>Моделей</dt><dd>@r.Models.ToString("N0")</dd><dd class="sub">новых: @r.NewModels.ToString("N0")</dd></div>
+                @if (r.HasCars)
+                {
+                    <div><dt>Добавлено авто</dt><dd>@r.Added.ToString("N0")</dd></div>
+                    <div><dt>Обновлено авто</dt><dd>@r.Updated.ToString("N0")</dd></div>
+                    <div><dt>Без изменений</dt><dd>@r.Unchanged.ToString("N0")</dd></div>
+                }
+            </dl>
+            @if (r.HasCars)
+            {
+                <a class="button" href="/">Открыть каталог</a>
+            }
+            else
+            {
+                <p>Характеристик в файле нет, каталог авто не изменился.</p>
+                <a class="button" href="/models">Открыть список моделей</a>
+            }
+        </div>
+    }
+
+    <form class="upload" method="post" enctype="multipart/form-data" asp-action="Index" data-upload>
+        <label class="field">
+            <span>Файл JSON</span>
+            <input type="file" name="file" accept=".json,application/json" required />
+        </label>
+        <button class="button primary">Импортировать</button>
+    </form>
+
+    <details class="format">
+        <summary>Структура файлов</summary>
+        <h3>1. Список марок и моделей</h3>
+        <pre>{
+  "data": [{
+    "id": "BRAND", "name": "Марка", "cyrillic_name": "Марка", "country": "Страна",
+    "models": [{ "id": "BRAND_MODEL", "name": "Модель", "year_from": 2020, "year_to": 2024, "class": "C" }]
+  }]
+}</pre>
+        <h3>2. Характеристики по id модели</h3>
+        <p>Модель должна уже быть в списке. Несколько моделей передайте массивом.</p>
+        <pre>{
+  "model_id": "BRAND_MODEL",
+  "generations": [ … как в варианте 3 … ]
+}</pre>
+        <h3>3. Марки, модели и характеристики вместе</h3>
+        <pre>[
+  {
+    "id": "BRAND", "name": "Марка", "cyrillic_name": "Марка", "country": "Страна",
+    "models": [{
+      "id": "BRAND_MODEL", "name": "Модель", "class": "C",
+      "generations": [{
+        "id": "1", "name": "I", "year_from": 2020, "year_to": 2024,
+        "configurations": [{
+          "id": "2", "name": "Седан", "body_type": "SEDAN",
+          "modifications": [{
+            "complectation_id": "3", "name": "2.0 AT (150 л.с.)", "group_name": "Базовая",
+            "offers_price_from": 2000000, "offers_price_to": 2500000,
+            "options": ["abs", "esp"],
+            "specifications": { "engine_type": "Бензиновый", "power": 150 }
+          }]
+        }]
+      }]
+    }]
+  }
+]</pre>
+        <p>Кодировка файла: UTF-8 или Windows-1251.</p>
+        <p> Характеристики и опции с неизвестными ключами тоже сохраняются и показываются в разделе «Прочее».</p>
+    </details>
+</div>

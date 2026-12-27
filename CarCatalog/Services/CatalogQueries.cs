@@ -1,0 +1,154 @@
+using CarCatalog.Data;
+using CarCatalog.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CarCatalog.Services;
+
+public class CatalogQueries(CatalogDbContext db)
+{
+    public const int PageSize = 50;
+    public const int ModelPageSize = 100;
+    public const int MaxCompared = 5;
+
+    private IQueryable<Car> CarsWithPath => db.Cars.AsNoTracking().Include(c => c.Configuration.Generation.Model.Mark);
+
+    public async Task<CatalogViewModel> SearchAsync(CatalogFilter f)
+    {
+        var models = f.Mark is null
+            ? []
+            : await db.Models.Where(m => m.MarkId == f.Mark && m.Generations.Any(g => g.Configurations.Any(c => c.Cars.Any()))).OrderBy(m => m.Name)
+                .Select(m => new Choice(m.Id, m.Name)).ToListAsync();
+        if (models.All(m => m.Value != f.Model)) f.Model = null;
+
+        var query = Sort(Filter(CarsWithPath, f), f.Sort);
+        var total = await query.CountAsync();
+        var pageCount = Math.Max(1, (total + PageSize - 1) / PageSize);
+        f.Page = Math.Clamp(f.Page, 1, pageCount);
+        var cars = await query.Skip((f.Page - 1) * PageSize).Take(PageSize).ToListAsync();
+
+        var bodies = await db.Configurations.Where(c => c.BodyType != null).Select(c => c.BodyType!).Distinct().ToListAsync();
+
+        return new CatalogViewModel(
+            f, cars, total, pageCount,
+            total == 0 && !await db.Cars.AnyAsync(),
+            await db.Models.AnyAsync(),
+            await db.Marks.Where(m => m.Models.Any(x => x.Generations.Any(g => g.Configurations.Any(c => c.Cars.Any())))).OrderBy(m => m.Name).Select(m => new Choice(m.Id, m.Name)).ToListAsync(),
+            models,
+            bodies.Select(b => new Choice(b, SpecCatalog.BodyTypeLabel(b))).OrderBy(c => c.Label).ToList(),
+            await ChoicesAsync(db.Cars.Select(c => c.EngineType)),
+            await ChoicesAsync(db.Cars.Select(c => c.Transmission)),
+            await ChoicesAsync(db.Cars.Select(c => c.Drive)));
+    }
+
+    public async Task<ModelListViewModel> ListModelsAsync(ModelFilter f)
+    {
+        var all = await db.Models
+            .Where(m => f.Mark == null || m.MarkId == f.Mark)
+            .Select(m => new ModelRow(
+                m.Id, m.Name, m.CyrillicName, m.MarkId, m.Mark.Name, m.Mark.CyrillicName, m.Class, m.YearFrom, m.YearTo,
+                m.Generations.SelectMany(g => g.Configurations).SelectMany(c => c.Cars).Count()))
+            .ToListAsync();
+
+        // Отбор в памяти: SQLite не умеет сравнивать кириллицу без учёта регистра.
+        var words = (f.Q ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var rows = all
+            .Where(m => f.Specs switch { "with" => m.Cars > 0, "without" => m.Cars == 0, _ => true })
+            .Where(m => words.All(w => $"{m.Id} {m.MarkName} {m.MarkCyrillicName} {m.Name} {m.CyrillicName}"
+                .Contains(w, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(m => m.MarkName, StringComparer.OrdinalIgnoreCase).ThenBy(m => m.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var pageCount = Math.Max(1, (rows.Count + ModelPageSize - 1) / ModelPageSize);
+        f.Page = Math.Clamp(f.Page, 1, pageCount);
+        return new ModelListViewModel(
+            f, rows.Skip((f.Page - 1) * ModelPageSize).Take(ModelPageSize).ToList(), rows.Count, rows.Count(m => m.Cars > 0), pageCount,
+            await db.Marks.OrderBy(m => m.Name).Select(m => new Choice(m.Id, m.Name)).ToListAsync());
+    }
+
+    public async Task<CarViewModel?> GetCarAsync(string id)
+    {
+        var car = await CarsWithPath.FirstOrDefaultAsync(c => c.Id == id);
+        if (car is null) return null;
+
+        var values = car.ReadSpecs();
+        var specs = SpecCatalog.GroupsFor(values.Keys)
+            .Select(g => new SpecSection(g.Name, g.Specs
+                .Select(s => (s.Label, Value: SpecCatalog.Format(s, values)))
+                .Where(r => r.Value is not null)
+                .Select(r => new SpecRow(r.Label, r.Value!)).ToList()))
+            .Where(s => s.Rows.Count > 0).ToList();
+
+        var siblings = await CarsWithPath
+            .Where(c => c.ConfigurationId == car.ConfigurationId && c.Id != id)
+            .OrderBy(c => c.Power).ThenBy(c => c.Name).ToListAsync();
+
+        return new CarViewModel(car, specs, SpecCatalog.OptionsFor(car.ReadOptions()).ToList(), siblings);
+    }
+
+    public async Task<CompareViewModel> CompareAsync(IEnumerable<string> ids)
+    {
+        var order = ids.Distinct().Take(MaxCompared).ToList();
+        var found = await CarsWithPath.Where(c => order.Contains(c.Id)).ToListAsync();
+        var cars = found.OrderBy(c => order.IndexOf(c.Id)).ToList();
+
+        var specs = cars.Select(c => c.ReadSpecs()).ToList();
+        var specSections = SpecCatalog.GroupsFor(specs.SelectMany(s => s.Keys))
+            .Select(g => new CompareSection(g.Name, g.Specs
+                .Select(s => new CompareRow(s.Label, specs.Select(v => SpecCatalog.Format(s, v)).ToList()))
+                .Where(r => r.Values.Any(v => v is not null)).ToList()))
+            .Where(s => s.Rows.Count > 0).ToList();
+
+        // У авто без списка опций значение неизвестно, это не то же самое, что «нет».
+        var options = cars.Select(c => c.ReadOptions().ToHashSet()).ToList();
+        var optionSections = SpecCatalog.OptionsFor(options.SelectMany(o => o))
+            .Select(g => new CompareSection(g.Key, g
+                .Select(o => new CompareRow(o.Label, options
+                    .Select(set => set.Count == 0 ? null : set.Contains(o.Key) ? "есть" : "нет").ToList()))
+                .ToList()))
+            .ToList();
+
+        return new CompareViewModel(cars, specSections, optionSections);
+    }
+
+    private static IQueryable<Car> Filter(IQueryable<Car> query, CatalogFilter f)
+    {
+        foreach (var word in (f.Q ?? "").ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            query = query.Where(c => c.SearchText.Contains(word));
+
+        if (f.Mark is not null) query = query.Where(c => c.Configuration.Generation.Model.MarkId == f.Mark);
+        if (f.Model is not null) query = query.Where(c => c.Configuration.Generation.ModelId == f.Model);
+        if (f.Body is not null) query = query.Where(c => c.Configuration.BodyType == f.Body);
+        if (f.Engine is not null) query = query.Where(c => c.EngineType == f.Engine);
+        if (f.Transmission is not null) query = query.Where(c => c.Transmission == f.Transmission);
+        if (f.Drive is not null) query = query.Where(c => c.Drive == f.Drive);
+        if (f.YearFrom is not null)
+            query = query.Where(c => c.Configuration.Generation.YearTo == null || c.Configuration.Generation.YearTo >= f.YearFrom);
+        if (f.YearTo is not null) query = query.Where(c => c.Configuration.Generation.YearFrom <= f.YearTo);
+        if (f.PowerFrom is not null) query = query.Where(c => c.Power >= f.PowerFrom);
+        if (f.PowerTo is not null) query = query.Where(c => c.Power <= f.PowerTo);
+        if (f.PriceFrom is not null) query = query.Where(c => (c.PriceTo ?? c.PriceFrom) >= f.PriceFrom);
+        if (f.PriceTo is not null) query = query.Where(c => (c.PriceFrom ?? c.PriceTo) <= f.PriceTo);
+        return query;
+    }
+
+    private static IQueryable<Car> Sort(IQueryable<Car> query, string? sort)
+    {
+        var ordered = sort switch
+        {
+            "power" => query.OrderByDescending(c => c.Power),
+            "acceleration" => query.OrderBy(c => c.Acceleration == null).ThenBy(c => c.Acceleration),
+            "price" => query.OrderBy(c => c.PriceFrom == null).ThenBy(c => c.PriceFrom),
+            "price-desc" => query.OrderByDescending(c => c.PriceFrom),
+            "year" => query.OrderByDescending(c => c.Configuration.Generation.YearFrom),
+            _ => query.OrderBy(c => c.Configuration.Generation.Model.Mark.Name),
+        };
+        return ordered
+            .ThenBy(c => c.Configuration.Generation.Model.Name)
+            .ThenByDescending(c => c.Configuration.Generation.YearFrom)
+            .ThenBy(c => c.Name)
+            .ThenBy(c => c.Id);
+    }
+
+    private static async Task<List<Choice>> ChoicesAsync(IQueryable<string?> values) =>
+        await values.Where(v => v != null).Distinct().OrderBy(v => v).Select(v => new Choice(v!, v!)).ToListAsync();
+}

@@ -1,0 +1,6 @@
+@model (string Name, string Label, int? From, int? To)
+<fieldset class="field range">
+    <legend>@Model.Label</legend>
+    <input type="number" min="0" name="@(Model.Name)From" value="@Model.From" placeholder="от" aria-label="@Model.Label, от" />
+    <input type="number" min="0" name="@(Model.Name)To" value="@Model.To" placeholder="до" aria-label="@Model.Label, до" />
+</fieldset>

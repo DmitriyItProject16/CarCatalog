@@ -1,0 +1,83 @@
+@model ModelListViewModel
+@{
+    ViewData["Title"] = "Модели";
+    ViewData["Nav"] = "models";
+    var f = Model.Filter;
+    (string Value, string Label)[] states = [("", "Все модели"), ("with", "С характеристиками"), ("without", "Без характеристик")];
+}
+@if (Model.Marks.Count == 0)
+{
+    <section class="empty">
+        <h1>Список моделей пуст</h1>
+        <p>Загрузите JSON со списком марок и моделей.</p>
+        <a class="button primary" href="/import">Импортировать</a>
+    </section>
+    return;
+}
+<h1>Марки и модели</h1>
+<form class="toolbar models-toolbar" method="get" action="/models" data-filter>
+    <input type="search" name="q" value="@f.Q" placeholder="Марка, модель или id" aria-label="Поиск" />
+    <select name="mark" aria-label="Марка">
+        <option value="">Все марки</option>
+        @foreach (var m in Model.Marks)
+        {
+            <option value="@m.Value" selected="@(m.Value == f.Mark)">@m.Label</option>
+        }
+    </select>
+    <select name="specs" aria-label="Характеристики">
+        @foreach (var s in states)
+        {
+            <option value="@s.Value" selected="@(s.Value == (f.Specs ?? ""))">@s.Label</option>
+        }
+    </select>
+    <button class="button primary">Найти</button>
+</form>
+<p class="muted">Найдено моделей: @Model.Total.ToString("N0"), с характеристиками: @Model.WithSpecs.ToString("N0")</p>
+@if (Model.Total == 0)
+{
+    <div class="empty inline">
+        <p>По этим условиям ничего не нашлось.</p>
+        <a class="button" href="/models">Сбросить фильтры</a>
+    </div>
+    return;
+}
+<table class="cars">
+    <thead>
+        <tr><th>Модель</th><th>Id модели</th><th>Годы</th><th>Класс</th><th class="num">Модификации</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Rows)
+        {
+            <tr>
+                <td class="name"><strong>@m.MarkName @m.Name</strong><span class="muted">@m.CyrillicName</span></td>
+                <td data-label="Id модели"><code>@m.Id</code></td>
+                <td data-label="Годы">@CarDisplay.Years(m.YearFrom, m.YearTo)</td>
+                <td data-label="Класс">@(m.Class ?? "—")</td>
+                <td data-label="Модификации" class="num">
+                    @if (m.Cars > 0)
+                    {
+                        <a href="/?mark=@Uri.EscapeDataString(m.MarkId)&model=@Uri.EscapeDataString(m.Id)">@m.Cars.ToString("N0")</a>
+                    }
+                    else
+                    {
+                        <span class="muted">Нет характеристик</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (Model.PageCount > 1)
+{
+    <nav class="pager" aria-label="Страницы">
+        @if (f.Page > 1)
+        {
+            <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page - 1)" rel="prev">Назад</a>
+        }
+        <span>Страница @f.Page из @Model.PageCount</span>
+        @if (f.Page < Model.PageCount)
+        {
+            <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page + 1)" rel="next">Дальше</a>
+        }
+    </nav>
+}

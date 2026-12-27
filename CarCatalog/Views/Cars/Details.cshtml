@@ -1,0 +1,76 @@
+@model CarViewModel
+@{
+    var car = Model.Car;
+    var gen = car.Configuration.Generation;
+    ViewData["Title"] = $"{car.Title()} {car.Version()}";
+    ViewData["Nav"] = "catalog";
+}
+<nav class="crumbs" aria-label="Путь">
+    <a href="/">Авто</a>
+    <a href="/?mark=@Uri.EscapeDataString(gen.Model.MarkId)">@gen.Model.Mark.Name</a>
+    <a href="/?mark=@Uri.EscapeDataString(gen.Model.MarkId)&model=@Uri.EscapeDataString(gen.ModelId)">@gen.Model.Name</a>
+</nav>
+<header class="car-head">
+    <div>
+        <h1>@car.Title() @gen.Name</h1>
+        <p class="version">@car.Version()</p>
+        <p class="muted">@car.Configuration.Name, @car.Years()</p>
+    </div>
+    <div class="car-buy">
+        @if (car.Price() is { } price)
+        {
+            <strong>@price</strong>
+        }
+        <partial name="_CompareButton" model="car" />
+    </div>
+</header>
+
+<h2>Характеристики</h2>
+<div class="specs">
+    @foreach (var block in Model.Specs)
+    {
+        <section>
+            <h3>@block.Name</h3>
+            <dl>
+                @foreach (var row in block.Rows)
+                {
+                    <div><dt>@row.Label</dt><dd>@row.Value</dd></div>
+                }
+            </dl>
+        </section>
+    }
+</div>
+
+<h2>Опции</h2>
+@if (Model.Options.Count == 0)
+{
+    <p class="muted">Для этой модификации список опций не указан.</p>
+}
+<div class="specs">
+    @foreach (var group in Model.Options)
+    {
+        <section>
+            <h3>@group.Key</h3>
+            <ul>
+                @foreach (var o in group)
+                {
+                    <li>@o.Label</li>
+                }
+            </ul>
+        </section>
+    }
+</div>
+
+@if (Model.Siblings.Count > 0)
+{
+    <h2>Другие модификации в этом кузове</h2>
+    <ul class="siblings">
+        @foreach (var s in Model.Siblings)
+        {
+            <li>
+                <a href="/cars/@Uri.EscapeDataString(s.Id)">@s.Version()</a>
+                <partial name="_CompareButton" model="s" />
+            </li>
+        }
+    </ul>
+}

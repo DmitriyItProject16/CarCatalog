@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Каталог авто</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true" />
+    <script src="~/site.js" defer asp-append-version="true"></script>
+</head>
+<body>
+    <header class="top">
+        <a class="brand" href="/">Каталог авто</a>
+        <nav aria-label="Основное меню">
+            <a href="/" aria-current="@(ViewData["Nav"] as string == "catalog" ? "page" : null)">Авто</a>
+            <a href="/models" aria-current="@(ViewData["Nav"] as string == "models" ? "page" : null)">Модели</a>
+            <a href="/compare" data-compare-link aria-current="@(ViewData["Nav"] as string == "compare" ? "page" : null)">Сравнение <span class="count" data-compare-count hidden></span></a>
+            <a href="/import" aria-current="@(ViewData["Nav"] as string == "import" ? "page" : null)">Импорт</a>
+        </nav>
+    </header>
+    <main>@RenderBody()</main>
+    <div class="toast" role="status" data-toast hidden></div>
+</body>
+</html>

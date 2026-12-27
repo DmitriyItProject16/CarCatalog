@@ -1,0 +1,114 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Авто";
+    ViewData["Nav"] = "catalog";
+    var f = Model.Filter;
+    (string Value, string Label)[] sorts =
+    [
+        ("", "По марке и модели"), ("year", "Сначала новые"), ("power", "Сначала мощные"),
+        ("acceleration", "Сначала быстрые до 100 км/ч"), ("price", "Сначала дешёвые"), ("price-desc", "Сначала дорогие"),
+    ];
+}
+@if (Model.IsEmpty)
+{
+    <section class="empty">
+        <h1>В каталоге пока нет авто</h1>
+        @if (Model.HasModels)
+        {
+            <p>Марки и модели загружены. Теперь загрузите JSON с характеристиками.</p>
+        }
+        else
+        {
+            <p>Загрузите JSON со списком марок и моделей или сразу с характеристиками.</p>
+        }
+        <a class="button primary" href="/import">Импортировать</a>
+        @if (Model.HasModels)
+        {
+            <a class="button" href="/models">Список моделей</a>
+        }
+    </section>
+    return;
+}
+<form class="catalog" method="get" action="/" data-filter>
+    <aside class="filters">
+        <details open data-filter-panel>
+            <summary>Фильтры</summary>
+            <div class="filter-fields">
+                <partial name="_Select" model='("mark", "Марка", "Все марки", f.Mark, Model.Marks)' />
+                <partial name="_Select" model='("model", "Модель", f.Mark is null ? "Сначала выберите марку" : "Все модели", f.Model, Model.Models)' />
+                <partial name="_Select" model='("body", "Кузов", "Любой", f.Body, Model.Bodies)' />
+                <partial name="_Select" model='("engine", "Двигатель", "Любой", f.Engine, Model.Engines)' />
+                <partial name="_Select" model='("transmission", "Коробка", "Любая", f.Transmission, Model.Transmissions)' />
+                <partial name="_Select" model='("drive", "Привод", "Любой", f.Drive, Model.Drives)' />
+                <partial name="_Range" model='("year", "Год выпуска", f.YearFrom, f.YearTo)' />
+                <partial name="_Range" model='("power", "Мощность, л.с.", f.PowerFrom, f.PowerTo)' />
+                <partial name="_Range" model='("price", "Цена, ₽", f.PriceFrom, f.PriceTo)' />
+                <div class="actions">
+                    <button class="button primary">Показать</button>
+                    <a class="button quiet" href="/">Сбросить</a>
+                </div>
+            </div>
+        </details>
+    </aside>
+    <section class="results">
+        <h1 class="sr">Каталог авто</h1>
+        <div class="toolbar">
+            <input type="search" name="q" value="@f.Q" placeholder="Марка, модель или версия" aria-label="Поиск" />
+            <select name="sort" aria-label="Сортировка">
+                @foreach (var s in sorts)
+                {
+                    <option value="@s.Value" selected="@(s.Value == (f.Sort ?? ""))">@s.Label</option>
+                }
+            </select>
+        </div>
+        <p class="muted">Найдено: @Model.Total.ToString("N0")</p>
+        @if (Model.Total == 0)
+        {
+            <div class="empty inline">
+                <p>По этим условиям ничего не нашлось.</p>
+                <a class="button" href="/">Сбросить фильтры</a>
+            </div>
+        }
+        else
+        {
+            <table class="cars">
+                <thead>
+                    <tr><th>Авто</th><th>Годы</th><th>Двигатель</th><th>Коробка, привод</th><th class="num">Мощность</th><th class="num">До 100 км/ч</th><th class="num">Цена</th><th><span class="sr">Сравнение</span></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.Cars)
+                    {
+                        <tr>
+                            <td class="name">
+                                <a href="/cars/@Uri.EscapeDataString(c.Id)">@c.Title() @c.Configuration.Generation.Name</a>
+                                <span>@c.Version()</span>
+                                <span class="muted">@c.Configuration.Name</span>
+                            </td>
+                            <td data-label="Годы">@c.Years()</td>
+                            <td data-label="Двигатель">@(c.EngineType ?? "—")</td>
+                            <td data-label="Коробка, привод">@(c.Transmission ?? "—"), @(c.Drive?.ToLower() ?? "—")</td>
+                            <td data-label="Мощность" class="num">@(c.Power is null ? "—" : $"{c.Power} л.с.")</td>
+                            <td data-label="До 100 км/ч" class="num">@(c.Acceleration is null ? "—" : $"{c.Acceleration} с")</td>
+                            <td data-label="Цена" class="num">@(c.Price() ?? "—")</td>
+                            <td class="act"><partial name="_CompareButton" model="c" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (Model.PageCount > 1)
+            {
+                <nav class="pager" aria-label="Страницы">
+                    @if (f.Page > 1)
+                    {
+                        <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page - 1)" rel="prev">Назад</a>
+                    }
+                    <span>Страница @f.Page из @Model.PageCount</span>
+                    @if (f.Page < Model.PageCount)
+                    {
+                        <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page + 1)" rel="next">Дальше</a>
+                    }
+                </nav>
+            }
+        }
+    </section>
+</form>

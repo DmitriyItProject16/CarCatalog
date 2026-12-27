@@ -1,0 +1,171 @@
+using System.Net;
+using System.Text;
+using CarCatalog.Data;
+using CarCatalog.Models;
+using CarCatalog.Services;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CarCatalog.Tests;
+
+public class CatalogTests : IDisposable
+{
+    private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"carcatalog-{Guid.NewGuid():N}.db");
+    private readonly WebApplicationFactory<Program> _app;
+
+    public CatalogTests() => _app = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+        b.UseSetting("ConnectionStrings:Default", $"Data Source={_dbPath};Pooling=False"));
+
+    public void Dispose()
+    {
+        _app.Dispose();
+        File.Delete(_dbPath);
+    }
+
+    private static string Mark(string id = "TEST", int power = 150, string extra = "") => $$"""
+        {"id":"{{id}}","name":"Testa","cyrillic_name":"Теста","country":"Италия","models":[
+          {"id":"{{id}}_ONE","name":"One","cyrillic_name":"Теста Один","class":"C","generations":[
+            {"id":"{{id}}-g","name":null,"year_from":2020,"year_to":2024,"configurations":[
+              {"id":"{{id}}-c","name":"Седан","body_type":"SEDAN","modifications":[
+                {"complectation_id":"{{id}}-a","name":"2.0 AT","group_name":"Base","offers_price_from":2000000,"offers_price_to":2500000,
+                 "options":["abs","brand-new-option"],
+                 "specifications":{"engine_type":"Бензиновый","transmission":"Автомат","gear_type":"Полный","displacement":1998,"power":{{power}},"acceleration":8.1,"clearance":"238-251","mystery":"x"} },
+                {"complectation_id":"{{id}}-b","name":"Electric","group_name":null,"offers_price_from":null,"offers_price_to":null,
+                 "options":[],
+                 "specifications":{"engine_type":"Электро","transmission":"Автомат","gear_type":"Полный","displacement":0,"power":300} }
+              ]}]}]}]{{extra}}}
+        """;
+
+    private const string ModelList = """
+        {"data":[{"id":"TEST","name":"Testa","cyrillic_name":"Теста","country":"Италия","models":[
+          {"id":"TEST_ONE","mark_id":"TEST","name":"One","cyrillic_name":"Теста Один","year_from":2020,"year_to":2024,"class":"C"},
+          {"id":"TEST_TWO","mark_id":"TEST","name":"Two","cyrillic_name":"Теста Два","year_from":2021,"year_to":2021,"class":null}
+        ]}],"meta":{"cached":true}}
+        """;
+
+    private static string ModelOnly(string idField) =>
+        $$"""{"{{idField}}":"TEST_ONE","generations":{{System.Text.Json.Nodes.JsonNode.Parse(Mark())!["models"]![0]!["generations"]!.ToJsonString()}}}""";
+
+    private async Task<ImportResult> Import(string json, Encoding? encoding = null)
+    {
+        using var scope = _app.Services.CreateScope();
+        return await scope.ServiceProvider.GetRequiredService<CatalogImporter>()
+            .ImportAsync(new MemoryStream((encoding ?? Encoding.UTF8).GetBytes(json)));
+    }
+
+    private async Task<T> Query<T>(Func<CatalogQueries, Task<T>> query)
+    {
+        using var scope = _app.Services.CreateScope();
+        return await query(scope.ServiceProvider.GetRequiredService<CatalogQueries>());
+    }
+
+    [Fact]
+    public async Task Import_accepts_trailing_comma_and_is_idempotent()
+    {
+        Assert.Equal(new ImportResult(1, 1, 1, 1, 2, 0, 0), await Import($"[\n{Mark()},\n]\n"));
+        Assert.Equal(new ImportResult(1, 0, 1, 0, 0, 0, 2), await Import($"[{Mark()}]"));
+        Assert.Equal(new ImportResult(1, 0, 1, 0, 0, 1, 1), await Import($"[{Mark(power: 170)}]"));
+
+        var car = await Query(q => q.GetCarAsync("TEST-a"));
+        Assert.Equal(170, car!.Car.Power);
+    }
+
+    [Theory]
+    [InlineData("not json")]
+    [InlineData("{}")]
+    [InlineData("[]")]
+    [InlineData("[{\"name\":\"Без id\"}]")]
+    [InlineData("{\"data\":[]}")]
+    [InlineData("{\"data\":[{\"id\":\"1\",\"power\":100}]}")]
+    [InlineData("{\"data\":[{\"id\":\"1\",\"model_id\":\"TEST_ONE\",\"mark_id\":\"TEST\",\"name\":\"I\"}]}")]
+    [InlineData("{\"model_id\":\"UNKNOWN\",\"generations\":[]}")]
+    public async Task Import_rejects_bad_files(string json) =>
+        await Assert.ThrowsAsync<ImportException>(() => Import(json));
+
+    [Theory]
+    [InlineData(65001)]
+    [InlineData(1251)]
+    public async Task Model_list_imports_without_specs(int codePage)
+    {
+        var encoding = codePage == 1251 ? CodePagesEncodingProvider.Instance.GetEncoding(1251) : new UTF8Encoding(true);
+        Assert.Equal(new ImportResult(1, 1, 2, 2, 0, 0, 0), await Import(ModelList, encoding));
+
+        var row = Assert.Single((await Query(q => q.ListModelsAsync(new ModelFilter { Q = "теста ДВА", Specs = "without" }))).Rows);
+        Assert.Equal(("TEST_TWO", "Теста Два", 2021), (row.Id, row.CyrillicName, row.YearFrom));
+        Assert.Empty((await Query(q => q.SearchAsync(new CatalogFilter()))).Marks);
+    }
+
+    [Theory]
+    [InlineData("id")]
+    [InlineData("model_id")]
+    public async Task Specs_attach_by_model_id_and_survive_list_reimport(string idField)
+    {
+        await Import(ModelList);
+        Assert.Equal(new ImportResult(1, 0, 1, 0, 2, 0, 0), await Import(ModelOnly(idField)));
+        Assert.Equal(new ImportResult(1, 0, 2, 0, 0, 0, 0), await Import(ModelList.Replace("Testa", "Renamed")));
+
+        var car = Assert.Single((await Query(q => q.SearchAsync(new CatalogFilter { Q = "renamed electric" }))).Cars);
+        Assert.Equal("Renamed One", car.Title());
+        var rows = (await Query(q => q.ListModelsAsync(new ModelFilter()))).Rows;
+        Assert.Equal([2, 0], rows.Select(r => r.Cars));
+    }
+
+    [Fact]
+    public async Task Failed_import_leaves_catalog_unchanged()
+    {
+        await Assert.ThrowsAsync<ImportException>(() => Import($"[{Mark()}, {{\"id\": oops}}]"));
+
+        using var scope = _app.Services.CreateScope();
+        Assert.False(await scope.ServiceProvider.GetRequiredService<CatalogDbContext>().Marks.AnyAsync());
+    }
+
+    [Theory]
+    [InlineData("ТЕСТА один", 2)]
+    [InlineData("testa electric", 1)]
+    [InlineData("нет такого", 0)]
+    public async Task Search_matches_words_in_any_case(string q, int expected)
+    {
+        await Import($"[{Mark()}]");
+        Assert.Equal(expected, (await Query(s => s.SearchAsync(new CatalogFilter { Q = q }))).Total);
+    }
+
+    [Fact]
+    public async Task Filters_combine()
+    {
+        await Import($"[{Mark()},{Mark("OTHER")}]");
+        var filter = new CatalogFilter { Mark = "TEST", Body = "SEDAN", PowerFrom = 200, YearFrom = 2024, YearTo = 2025 };
+        var result = await Query(q => q.SearchAsync(filter));
+        Assert.Equal("TEST-b", Assert.Single(result.Cars).Id);
+    }
+
+    [Fact]
+    public async Task Compare_keeps_order_and_separates_missing_from_absent()
+    {
+        await Import($"[{Mark()}]");
+        var result = await Query(q => q.CompareAsync(["TEST-b", "TEST-a", "unknown"]));
+
+        Assert.Equal(["TEST-b", "TEST-a"], result.Cars.Select(c => c.Id));
+        var rows = result.Specs.SelectMany(s => s.Rows).ToDictionary(r => r.Label);
+        Assert.Equal([null, "1998 см³"], rows["Объём двигателя"].Values);
+        Assert.True(rows["Мощность"].Differs);
+        Assert.False(rows["Привод"].Differs);
+        Assert.Equal([null, "x"], rows["mystery"].Values);
+        Assert.Equal([null, "есть"], result.Options.SelectMany(s => s.Rows).First().Values);
+    }
+
+    [Fact]
+    public async Task Pages_render()
+    {
+        var client = _app.CreateClient();
+        Assert.Contains("href=\"/import\"", await client.GetStringAsync("/"));
+        await Import($"[{Mark()}]");
+
+        Assert.Contains("TEST_ONE", await client.GetStringAsync("/models?specs=with"));
+        Assert.Contains("/cars/TEST-a", await client.GetStringAsync("/?mark=TEST&sort=price"));
+        Assert.Contains("8,1", WebUtility.HtmlDecode(await client.GetStringAsync("/cars/TEST-a")));
+        Assert.Contains("data-compare-ids=\"TEST-a,TEST-b\"", await client.GetStringAsync("/compare?ids=TEST-a,TEST-b"));
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/cars/unknown")).StatusCode);
+    }
+}

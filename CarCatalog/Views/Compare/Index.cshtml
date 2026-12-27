@@ -1,0 +1,73 @@
+@model CompareViewModel
+@{
+    ViewData["Title"] = "Сравнение";
+    ViewData["Nav"] = "compare";
+    var ids = Model.Cars.Select(c => c.Id).ToList();
+    string Without(string id) => "/compare?ids=" + string.Join(',', ids.Where(x => x != id).Select(Uri.EscapeDataString));
+}
+@if (Model.Cars.Count == 0)
+{
+    <section class="empty" data-compare-empty>
+        <h1>Нет авто для сравнения</h1>
+        <p>Нажмите «Сравнить» у нужных авто в каталоге. Можно добавить до @CatalogQueries.MaxCompared.</p>
+        <a class="button primary" href="/">Выбрать авто</a>
+    </section>
+    return;
+}
+<div class="compare-head" data-compare-ids="@string.Join(',', ids)">
+    <h1>Сравнение</h1>
+    <label class="check"><input type="checkbox" data-only-diff disabled="@(ids.Count < 2)" /> Только отличия</label>
+    <a class="button" href="/">Добавить авто</a>
+    <a class="button quiet" href="/compare?ids=" data-compare-clear>Очистить</a>
+</div>
+@if (Model.Cars.Count == 1)
+{
+    <p class="muted">Добавьте хотя бы ещё одно авто, чтобы увидеть отличия.</p>
+}
+<div class="compare-scroll" tabindex="0" role="region" aria-label="Таблица сравнения">
+    <table class="compare" style="--cars: @Model.Cars.Count">
+        <thead>
+            <tr>
+                <th scope="col"><span class="sr">Характеристика</span></th>
+                @foreach (var c in Model.Cars)
+                {
+                    <th scope="col">
+                        <a href="/cars/@Uri.EscapeDataString(c.Id)">@c.Title() @c.Configuration.Generation.Name</a>
+                        <span>@c.Version()</span>
+                        <a class="remove" href="@Without(c.Id)" data-compare-remove="@c.Id" aria-label="Убрать @c.Title() @c.Version()">Убрать</a>
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                await Row(new("Цена", Model.Cars.Select(c => c.Price()).ToList()));
+                await Row(new("Кузов", Model.Cars.Select(c => (string?)c.Configuration.Name).ToList()));
+                await Row(new("Годы выпуска", Model.Cars.Select(c => (string?)c.Years()).ToList()));
+            }
+        </tbody>
+        @foreach (var block in Model.Specs.Concat(Model.Options))
+        {
+            <tbody class="@(block.Rows.Any(r => r.Differs) ? null : "same")">
+                <tr class="group"><th scope="colgroup" colspan="@(Model.Cars.Count + 1)"><span>@block.Name</span></th></tr>
+                @foreach (var row in block.Rows)
+                {
+                    await Row(row);
+                }
+            </tbody>
+        }
+    </table>
+</div>
+@functions {
+    async Task Row(CompareRow row)
+    {
+        <tr class="@(row.Differs ? "diff" : "same")">
+            <th scope="row">@row.Label</th>
+            @foreach (var v in row.Values)
+            {
+                <td class="@(v is null or "нет" ? "none" : null)">@(v ?? "—")</td>
+            }
+        </tr>
+        await Task.CompletedTask;
+    }
+}

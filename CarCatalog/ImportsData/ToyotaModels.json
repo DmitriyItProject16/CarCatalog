@@ -1,0 +1,1995 @@
+[
+    {
+        "id": "TOYOTA",
+        "name": "Toyota",
+        "cyrillic_name": "Тойота",
+        "numeric_id": 3194,
+        "year_from": 1960,
+        "year_to": 2027,
+        "popular": 1,
+        "country": "Япония",
+        "updated_at": "2025-07-26 22:33:37",
+        "models": [
+            {
+                "id": "TOYOTA_2000GT",
+                "mark_id": "TOYOTA",
+                "name": "2000GT",
+                "cyrillic_name": "2000гт",
+                "year_from": 1967,
+                "year_to": 1970,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_4RUNNER",
+                "mark_id": "TOYOTA",
+                "name": "4Runner",
+                "cyrillic_name": "Фораннер",
+                "year_from": 1984,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AGYA",
+                "mark_id": "TOYOTA",
+                "name": "Agya",
+                "cyrillic_name": "Агия",
+                "year_from": 2013,
+                "year_to": 2026,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ALLEX",
+                "mark_id": "TOYOTA",
+                "name": "Allex",
+                "cyrillic_name": "Аллекс",
+                "year_from": 2001,
+                "year_to": 2006,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ALLION",
+                "mark_id": "TOYOTA",
+                "name": "Allion",
+                "cyrillic_name": "Аллион",
+                "year_from": 2001,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ALPHARD",
+                "mark_id": "TOYOTA",
+                "name": "Alphard",
+                "cyrillic_name": "Альфард",
+                "year_from": 2002,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ALTEZZA",
+                "mark_id": "TOYOTA",
+                "name": "Altezza",
+                "cyrillic_name": "Альтеза",
+                "year_from": 1998,
+                "year_to": 2005,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AQUA",
+                "mark_id": "TOYOTA",
+                "name": "Aqua",
+                "cyrillic_name": "Аква",
+                "year_from": 2011,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ARISTO",
+                "mark_id": "TOYOTA",
+                "name": "Aristo",
+                "cyrillic_name": "Аристо",
+                "year_from": 1991,
+                "year_to": 2004,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ATIV",
+                "mark_id": "TOYOTA",
+                "name": "Ativ",
+                "cyrillic_name": "Атив",
+                "year_from": 2025,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2026-07-29 13:22:10"
+            },
+            {
+                "id": "TOYOTA_AURION",
+                "mark_id": "TOYOTA",
+                "name": "Aurion",
+                "cyrillic_name": "Аурион",
+                "year_from": 2006,
+                "year_to": 2017,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AURIS",
+                "mark_id": "TOYOTA",
+                "name": "Auris",
+                "cyrillic_name": "Аурис",
+                "year_from": 2006,
+                "year_to": 2018,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AVALON",
+                "mark_id": "TOYOTA",
+                "name": "Avalon",
+                "cyrillic_name": "Авалон",
+                "year_from": 1994,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AVANZA",
+                "mark_id": "TOYOTA",
+                "name": "Avanza",
+                "cyrillic_name": "аванза",
+                "year_from": 2006,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AVENSIS",
+                "mark_id": "TOYOTA",
+                "name": "Avensis",
+                "cyrillic_name": "Авенсис",
+                "year_from": 1997,
+                "year_to": 2018,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AVENSIS_VERSO",
+                "mark_id": "TOYOTA",
+                "name": "Avensis Verso",
+                "cyrillic_name": "Авенсис Версо",
+                "year_from": 2001,
+                "year_to": 2009,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AYGO",
+                "mark_id": "TOYOTA",
+                "name": "Aygo",
+                "cyrillic_name": "Айго",
+                "year_from": 2005,
+                "year_to": 2022,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_AYGO_X",
+                "mark_id": "TOYOTA",
+                "name": "Aygo X",
+                "cyrillic_name": "Айго Икс",
+                "year_from": 2022,
+                "year_to": 2026,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BB",
+                "mark_id": "TOYOTA",
+                "name": "bB",
+                "cyrillic_name": "bB",
+                "year_from": 2000,
+                "year_to": 2016,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BELTA",
+                "mark_id": "TOYOTA",
+                "name": "Belta",
+                "cyrillic_name": "Бельта",
+                "year_from": 2005,
+                "year_to": 2025,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BLADE",
+                "mark_id": "TOYOTA",
+                "name": "Blade",
+                "cyrillic_name": "Блейд",
+                "year_from": 2006,
+                "year_to": 2012,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BLIZZARD",
+                "mark_id": "TOYOTA",
+                "name": "Blizzard",
+                "cyrillic_name": "Близзард",
+                "year_from": 1980,
+                "year_to": 1994,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BREVIS",
+                "mark_id": "TOYOTA",
+                "name": "Brevis",
+                "cyrillic_name": "Бревис",
+                "year_from": 2001,
+                "year_to": 2007,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BZ",
+                "mark_id": "TOYOTA",
+                "name": "bZ",
+                "cyrillic_name": "БЗ",
+                "year_from": 2026,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BZ3",
+                "mark_id": "TOYOTA",
+                "name": "bZ3",
+                "cyrillic_name": "бЗ3",
+                "year_from": 2023,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BZ3X",
+                "mark_id": "TOYOTA",
+                "name": "bZ3X",
+                "cyrillic_name": "бЗ3Х",
+                "year_from": 2025,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BZ4X",
+                "mark_id": "TOYOTA",
+                "name": "bZ4X",
+                "cyrillic_name": "бЗ4Х",
+                "year_from": 2022,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BZ5",
+                "mark_id": "TOYOTA",
+                "name": "bZ5",
+                "cyrillic_name": "бЗ5",
+                "year_from": 2025,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_BZ7",
+                "mark_id": "TOYOTA",
+                "name": "bZ7",
+                "cyrillic_name": "БЗ7",
+                "year_from": 2026,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-10-19 19:03:49"
+            },
+            {
+                "id": "TOYOTA_CALDINA",
+                "mark_id": "TOYOTA",
+                "name": "Caldina",
+                "cyrillic_name": "Калдина",
+                "year_from": 1992,
+                "year_to": 2007,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CAMI",
+                "mark_id": "TOYOTA",
+                "name": "Cami",
+                "cyrillic_name": "Ками",
+                "year_from": 1999,
+                "year_to": 2006,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CAMRY",
+                "mark_id": "TOYOTA",
+                "name": "Camry",
+                "cyrillic_name": "Камри",
+                "year_from": 1980,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CAMRY_SOLARA",
+                "mark_id": "TOYOTA",
+                "name": "Camry Solara",
+                "cyrillic_name": "Камри Соляра",
+                "year_from": 1998,
+                "year_to": 2009,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CARINA",
+                "mark_id": "TOYOTA",
+                "name": "Carina",
+                "cyrillic_name": "Карина",
+                "year_from": 1973,
+                "year_to": 2001,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CARINA_E",
+                "mark_id": "TOYOTA",
+                "name": "Carina E",
+                "cyrillic_name": "Карина Е",
+                "year_from": 1992,
+                "year_to": 1998,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CARINA_ED",
+                "mark_id": "TOYOTA",
+                "name": "Carina ED",
+                "cyrillic_name": "Карина ED",
+                "year_from": 1985,
+                "year_to": 1998,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CAVALIER",
+                "mark_id": "TOYOTA",
+                "name": "Cavalier",
+                "cyrillic_name": "Кавалер",
+                "year_from": 1995,
+                "year_to": 2000,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CELICA",
+                "mark_id": "TOYOTA",
+                "name": "Celica",
+                "cyrillic_name": "Селика",
+                "year_from": 1970,
+                "year_to": 2006,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CELSIOR",
+                "mark_id": "TOYOTA",
+                "name": "Celsior",
+                "cyrillic_name": "Целсиор",
+                "year_from": 1989,
+                "year_to": 2006,
+                "class": "F",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CENTURY",
+                "mark_id": "TOYOTA",
+                "name": "Century",
+                "cyrillic_name": "Сентури",
+                "year_from": 1982,
+                "year_to": 2026,
+                "class": "F",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CHASER",
+                "mark_id": "TOYOTA",
+                "name": "Chaser",
+                "cyrillic_name": "Чайзер",
+                "year_from": 1977,
+                "year_to": 2001,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CLASSIC",
+                "mark_id": "TOYOTA",
+                "name": "Classic",
+                "cyrillic_name": "Классик",
+                "year_from": 1996,
+                "year_to": 1997,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COMFORT",
+                "mark_id": "TOYOTA",
+                "name": "Comfort",
+                "cyrillic_name": "комфорт",
+                "year_from": 1995,
+                "year_to": 2017,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COMS",
+                "mark_id": "TOYOTA",
+                "name": "COMS",
+                "cyrillic_name": "КОМС",
+                "year_from": 2012,
+                "year_to": 2026,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COPEN",
+                "mark_id": "TOYOTA",
+                "name": "Copen",
+                "cyrillic_name": "Копен",
+                "year_from": 2019,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA",
+                "mark_id": "TOYOTA",
+                "name": "Corolla",
+                "cyrillic_name": "Королла",
+                "year_from": 1966,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA_CROSS",
+                "mark_id": "TOYOTA",
+                "name": "Corolla Cross",
+                "cyrillic_name": "Королла Кросс",
+                "year_from": 2020,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA_II",
+                "mark_id": "TOYOTA",
+                "name": "Corolla II",
+                "cyrillic_name": "королла 2",
+                "year_from": 1978,
+                "year_to": 1999,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA_LEVIN",
+                "mark_id": "TOYOTA",
+                "name": "Corolla Levin",
+                "cyrillic_name": "Королла Левин",
+                "year_from": 1979,
+                "year_to": 2000,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA_RUMION",
+                "mark_id": "TOYOTA",
+                "name": "Corolla Rumion",
+                "cyrillic_name": "Королла Румион",
+                "year_from": 2007,
+                "year_to": 2016,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA_SPACIO",
+                "mark_id": "TOYOTA",
+                "name": "Corolla Spacio",
+                "cyrillic_name": "Королла Спасио",
+                "year_from": 1997,
+                "year_to": 2007,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_COROLLA_VERSO",
+                "mark_id": "TOYOTA",
+                "name": "Corolla Verso",
+                "cyrillic_name": "Королла Версо",
+                "year_from": 2001,
+                "year_to": 2009,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CORONA",
+                "mark_id": "TOYOTA",
+                "name": "Corona",
+                "cyrillic_name": "Корона",
+                "year_from": 1973,
+                "year_to": 2001,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CORONA_EXIV",
+                "mark_id": "TOYOTA",
+                "name": "Corona EXiV",
+                "cyrillic_name": "корона эксив",
+                "year_from": 1989,
+                "year_to": 1998,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CORSA",
+                "mark_id": "TOYOTA",
+                "name": "Corsa",
+                "cyrillic_name": "Корса",
+                "year_from": 1982,
+                "year_to": 1999,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CRESSIDA",
+                "mark_id": "TOYOTA",
+                "name": "Cressida",
+                "cyrillic_name": "Крессида",
+                "year_from": 1977,
+                "year_to": 1996,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CRESTA",
+                "mark_id": "TOYOTA",
+                "name": "Cresta",
+                "cyrillic_name": "Креста",
+                "year_from": 1980,
+                "year_to": 2001,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CROWN",
+                "mark_id": "TOYOTA",
+                "name": "Crown",
+                "cyrillic_name": "Краун",
+                "year_from": 1965,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CROWN_KLUGER",
+                "mark_id": "TOYOTA",
+                "name": "Crown Kluger",
+                "cyrillic_name": "Краун Клагер",
+                "year_from": 2021,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CROWN_MAJESTA",
+                "mark_id": "TOYOTA",
+                "name": "Crown Majesta",
+                "cyrillic_name": "Краун Маджеста",
+                "year_from": 1991,
+                "year_to": 2018,
+                "class": "F",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CURREN",
+                "mark_id": "TOYOTA",
+                "name": "Curren",
+                "cyrillic_name": "Каррен",
+                "year_from": 1994,
+                "year_to": 1999,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_CYNOS",
+                "mark_id": "TOYOTA",
+                "name": "Cynos",
+                "cyrillic_name": "Цинос",
+                "year_from": 1991,
+                "year_to": 1999,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_C_HR",
+                "mark_id": "TOYOTA",
+                "name": "C-HR",
+                "cyrillic_name": "C-HR",
+                "year_from": 2016,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_C_HR_PLUS",
+                "mark_id": "TOYOTA",
+                "name": "C-HR+",
+                "cyrillic_name": "Си Эйч Ар Плюс",
+                "year_from": 2025,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_C_PLUS_POD",
+                "mark_id": "TOYOTA",
+                "name": "C+pod",
+                "cyrillic_name": "Си плюс Под",
+                "year_from": 2020,
+                "year_to": 2024,
+                "class": "A",
+                "updated_at": "2026-09-03 14:19:09"
+            },
+            {
+                "id": "TOYOTA_DUET",
+                "mark_id": "TOYOTA",
+                "name": "Duet",
+                "cyrillic_name": "Дуэт",
+                "year_from": 1998,
+                "year_to": 2004,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ECHO",
+                "mark_id": "TOYOTA",
+                "name": "Echo",
+                "cyrillic_name": "Эхо",
+                "year_from": 1999,
+                "year_to": 2005,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ESQUIRE",
+                "mark_id": "TOYOTA",
+                "name": "Esquire",
+                "cyrillic_name": "эсквайр",
+                "year_from": 2014,
+                "year_to": 2021,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ESTIMA",
+                "mark_id": "TOYOTA",
+                "name": "Estima",
+                "cyrillic_name": "Эстима",
+                "year_from": 1990,
+                "year_to": 2019,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ETIOS",
+                "mark_id": "TOYOTA",
+                "name": "Etios",
+                "cyrillic_name": "этиос",
+                "year_from": 2010,
+                "year_to": 2021,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_FJ_CRUISER",
+                "mark_id": "TOYOTA",
+                "name": "FJ Cruiser",
+                "cyrillic_name": "ФДжи Крузер",
+                "year_from": 2006,
+                "year_to": 2022,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_FORTUNER",
+                "mark_id": "TOYOTA",
+                "name": "Fortuner",
+                "cyrillic_name": "Фортунер",
+                "year_from": 2005,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_FRONTLANDER",
+                "mark_id": "TOYOTA",
+                "name": "Frontlander",
+                "cyrillic_name": "Фронтлендер",
+                "year_from": 2021,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_FUNCARGO",
+                "mark_id": "TOYOTA",
+                "name": "FunCargo",
+                "cyrillic_name": "Фанкарго",
+                "year_from": 1999,
+                "year_to": 2005,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_GAIA",
+                "mark_id": "TOYOTA",
+                "name": "Gaia",
+                "cyrillic_name": "Гайя",
+                "year_from": 1998,
+                "year_to": 2004,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_GR86",
+                "mark_id": "TOYOTA",
+                "name": "GR86",
+                "cyrillic_name": "ГР86",
+                "year_from": 2021,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_GRAND_HIACE",
+                "mark_id": "TOYOTA",
+                "name": "Grand HiAce",
+                "cyrillic_name": "гранд хайс",
+                "year_from": 1999,
+                "year_to": 2002,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_GRAND_HIGHLANDER",
+                "mark_id": "TOYOTA",
+                "name": "Grand Highlander",
+                "cyrillic_name": "Гранд Хайлендер",
+                "year_from": 2023,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_GRANVIA",
+                "mark_id": "TOYOTA",
+                "name": "Granvia",
+                "cyrillic_name": "Гранвиа",
+                "year_from": 1995,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_GR_GT",
+                "mark_id": "TOYOTA",
+                "name": "GR GT",
+                "cyrillic_name": "ГР ГТ",
+                "year_from": 2027,
+                "year_to": 2027,
+                "class": "S",
+                "updated_at": "2025-12-12 23:23:29"
+            },
+            {
+                "id": "TOYOTA_GT86",
+                "mark_id": "TOYOTA",
+                "name": "GT86",
+                "cyrillic_name": "GT86",
+                "year_from": 2012,
+                "year_to": 2021,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_HARRIER",
+                "mark_id": "TOYOTA",
+                "name": "Harrier",
+                "cyrillic_name": "Харриер",
+                "year_from": 1997,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_HIACE",
+                "mark_id": "TOYOTA",
+                "name": "HiAce",
+                "cyrillic_name": "Хайс",
+                "year_from": 1982,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_HIGHLANDER",
+                "mark_id": "TOYOTA",
+                "name": "Highlander",
+                "cyrillic_name": "Хайлендер",
+                "year_from": 2001,
+                "year_to": 2026,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_HILUX",
+                "mark_id": "TOYOTA",
+                "name": "Hilux",
+                "cyrillic_name": "Хайлюкс",
+                "year_from": 1968,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_HILUX_CHAMP",
+                "mark_id": "TOYOTA",
+                "name": "Hilux Champ",
+                "cyrillic_name": "Хайлюкс Чамп",
+                "year_from": 2023,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2026-02-11 13:29:26"
+            },
+            {
+                "id": "TOYOTA_HILUX_SURF",
+                "mark_id": "TOYOTA",
+                "name": "Hilux Surf",
+                "cyrillic_name": "Хайлюкс Сурф",
+                "year_from": 1984,
+                "year_to": 2009,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_INNOVA",
+                "mark_id": "TOYOTA",
+                "name": "Innova",
+                "cyrillic_name": "Иннова",
+                "year_from": 2004,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_IPSUM",
+                "mark_id": "TOYOTA",
+                "name": "Ipsum",
+                "cyrillic_name": "Ипсум",
+                "year_from": 1995,
+                "year_to": 2009,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_IQ",
+                "mark_id": "TOYOTA",
+                "name": "iQ",
+                "cyrillic_name": "iQ",
+                "year_from": 2008,
+                "year_to": 2015,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ISIS",
+                "mark_id": "TOYOTA",
+                "name": "ISis",
+                "cyrillic_name": "ISis",
+                "year_from": 2004,
+                "year_to": 2017,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_IST",
+                "mark_id": "TOYOTA",
+                "name": "Ist",
+                "cyrillic_name": "Ист",
+                "year_from": 2001,
+                "year_to": 2016,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_IZOA",
+                "mark_id": "TOYOTA",
+                "name": "Izoa",
+                "cyrillic_name": "Изоа",
+                "year_from": 2018,
+                "year_to": 2025,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_JPN_TAXI",
+                "mark_id": "TOYOTA",
+                "name": "JPN Taxi",
+                "cyrillic_name": "ЖПН Такси",
+                "year_from": 2017,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2026-02-11 13:29:26"
+            },
+            {
+                "id": "TOYOTA_KLUGER",
+                "mark_id": "TOYOTA",
+                "name": "Kluger",
+                "cyrillic_name": "Клюгер",
+                "year_from": 2000,
+                "year_to": 2013,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_LAND_CRUISER",
+                "mark_id": "TOYOTA",
+                "name": "Land Cruiser",
+                "cyrillic_name": "Ленд Крузер",
+                "year_from": 1960,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_LAND_CRUISER_FJ",
+                "mark_id": "TOYOTA",
+                "name": "Land Cruiser FJ",
+                "cyrillic_name": "Ленд Крузер ФДжи",
+                "year_from": 2025,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-10-28 10:54:06"
+            },
+            {
+                "id": "TOYOTA_LAND_CRUISER_PRADO",
+                "mark_id": "TOYOTA",
+                "name": "Land Cruiser Prado",
+                "cyrillic_name": "Ленд Крузер Прадо",
+                "year_from": 1987,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_LEVIN",
+                "mark_id": "TOYOTA",
+                "name": "Levin",
+                "cyrillic_name": "Левин",
+                "year_from": 2014,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_LITE_ACE",
+                "mark_id": "TOYOTA",
+                "name": "Lite Ace",
+                "cyrillic_name": "ЛайтЭйс",
+                "year_from": 1979,
+                "year_to": 2020,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MARK_II",
+                "mark_id": "TOYOTA",
+                "name": "Mark II",
+                "cyrillic_name": "Марк 2",
+                "year_from": 1968,
+                "year_to": 2007,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MARK_X",
+                "mark_id": "TOYOTA",
+                "name": "Mark X",
+                "cyrillic_name": "Марк X",
+                "year_from": 2004,
+                "year_to": 2019,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MARK_X_ZIO",
+                "mark_id": "TOYOTA",
+                "name": "Mark X ZiO",
+                "cyrillic_name": "Марк X ZiO",
+                "year_from": 2007,
+                "year_to": 2013,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MASTER_ACE_SURF",
+                "mark_id": "TOYOTA",
+                "name": "MasterAce Surf",
+                "cyrillic_name": "мастер айс сурф",
+                "year_from": 1982,
+                "year_to": 1991,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MATRIX",
+                "mark_id": "TOYOTA",
+                "name": "Matrix",
+                "cyrillic_name": "Матрикс",
+                "year_from": 2002,
+                "year_to": 2014,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MEGA_CRUISER",
+                "mark_id": "TOYOTA",
+                "name": "Mega Cruiser",
+                "cyrillic_name": "Мега Крузер",
+                "year_from": 1995,
+                "year_to": 2001,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MIRAI",
+                "mark_id": "TOYOTA",
+                "name": "Mirai",
+                "cyrillic_name": "Мирай",
+                "year_from": 2015,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MODEL_F",
+                "mark_id": "TOYOTA",
+                "name": "Model F",
+                "cyrillic_name": "модель ф",
+                "year_from": 1982,
+                "year_to": 1992,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MR2",
+                "mark_id": "TOYOTA",
+                "name": "MR2",
+                "cyrillic_name": "МР 2",
+                "year_from": 1984,
+                "year_to": 2007,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_MR_S",
+                "mark_id": "TOYOTA",
+                "name": "MR-S",
+                "cyrillic_name": "МР-С",
+                "year_from": 1999,
+                "year_to": 2007,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_NADIA",
+                "mark_id": "TOYOTA",
+                "name": "Nadia",
+                "cyrillic_name": "Надя",
+                "year_from": 1998,
+                "year_to": 2003,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_NOAH",
+                "mark_id": "TOYOTA",
+                "name": "Noah",
+                "cyrillic_name": "Ноа",
+                "year_from": 2001,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_OPA",
+                "mark_id": "TOYOTA",
+                "name": "Opa",
+                "cyrillic_name": "Опа",
+                "year_from": 2000,
+                "year_to": 2005,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ORIGIN",
+                "mark_id": "TOYOTA",
+                "name": "Origin",
+                "cyrillic_name": "Ориджин",
+                "year_from": 2000,
+                "year_to": 2001,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PASEO",
+                "mark_id": "TOYOTA",
+                "name": "Paseo",
+                "cyrillic_name": "Пасео",
+                "year_from": 1991,
+                "year_to": 1999,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PASSO",
+                "mark_id": "TOYOTA",
+                "name": "Passo",
+                "cyrillic_name": "Пассо",
+                "year_from": 2004,
+                "year_to": 2023,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PASSO_SETTE",
+                "mark_id": "TOYOTA",
+                "name": "Passo Sette",
+                "cyrillic_name": "Пассо Сетте",
+                "year_from": 2008,
+                "year_to": 2012,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PICNIC",
+                "mark_id": "TOYOTA",
+                "name": "Picnic",
+                "cyrillic_name": "Пикник",
+                "year_from": 1996,
+                "year_to": 2009,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PIXIS_EPOCH",
+                "mark_id": "TOYOTA",
+                "name": "Pixis Epoch",
+                "cyrillic_name": "Пиксис Эпоч",
+                "year_from": 2012,
+                "year_to": 2026,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PIXIS_JOY",
+                "mark_id": "TOYOTA",
+                "name": "Pixis Joy",
+                "cyrillic_name": "Пиксис Джой",
+                "year_from": 2016,
+                "year_to": 2023,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PIXIS_MEGA",
+                "mark_id": "TOYOTA",
+                "name": "Pixis Mega",
+                "cyrillic_name": "Пиксис Мега",
+                "year_from": 2015,
+                "year_to": 2022,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PIXIS_SPACE",
+                "mark_id": "TOYOTA",
+                "name": "Pixis Space",
+                "cyrillic_name": "Пиксис Спэйс",
+                "year_from": 2011,
+                "year_to": 2017,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PIXIS_VAN",
+                "mark_id": "TOYOTA",
+                "name": "Pixis Van",
+                "cyrillic_name": "Пиксис Ван",
+                "year_from": 2011,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PLATZ",
+                "mark_id": "TOYOTA",
+                "name": "Platz",
+                "cyrillic_name": "Платз",
+                "year_from": 1999,
+                "year_to": 2005,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PORTE",
+                "mark_id": "TOYOTA",
+                "name": "Porte",
+                "cyrillic_name": "Порте",
+                "year_from": 2004,
+                "year_to": 2020,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PREMIO",
+                "mark_id": "TOYOTA",
+                "name": "Premio",
+                "cyrillic_name": "Премио",
+                "year_from": 2001,
+                "year_to": 2021,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PREVIA",
+                "mark_id": "TOYOTA",
+                "name": "Previa",
+                "cyrillic_name": "Превиа",
+                "year_from": 1990,
+                "year_to": 2019,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PRIUS",
+                "mark_id": "TOYOTA",
+                "name": "Prius",
+                "cyrillic_name": "Приус",
+                "year_from": 1997,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PRIUSPLUS",
+                "mark_id": "TOYOTA",
+                "name": "Prius v (+)",
+                "cyrillic_name": "Приус V (+)",
+                "year_from": 2011,
+                "year_to": 2021,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PRIUS_ALPHA",
+                "mark_id": "TOYOTA",
+                "name": "Prius Alpha",
+                "cyrillic_name": "Приус Альфа",
+                "year_from": 2011,
+                "year_to": 2021,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PRIUS_C",
+                "mark_id": "TOYOTA",
+                "name": "Prius c",
+                "cyrillic_name": "Приус си",
+                "year_from": 2011,
+                "year_to": 2021,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PROACE",
+                "mark_id": "TOYOTA",
+                "name": "ProAce",
+                "cyrillic_name": "ПроЭйс",
+                "year_from": 2013,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PROACE_CITY",
+                "mark_id": "TOYOTA",
+                "name": "ProAce City",
+                "cyrillic_name": "ПроЭйс Сити",
+                "year_from": 2019,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PROBOX",
+                "mark_id": "TOYOTA",
+                "name": "Probox",
+                "cyrillic_name": "Пробокс",
+                "year_from": 2002,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PROGRES",
+                "mark_id": "TOYOTA",
+                "name": "Progres",
+                "cyrillic_name": "Прогрес",
+                "year_from": 1998,
+                "year_to": 2007,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PRONARD",
+                "mark_id": "TOYOTA",
+                "name": "Pronard",
+                "cyrillic_name": "Пронард",
+                "year_from": 2000,
+                "year_to": 2004,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_PUBLICA",
+                "mark_id": "TOYOTA",
+                "name": "Publica",
+                "cyrillic_name": "публика",
+                "year_from": 1961,
+                "year_to": 1978,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_RACTIS",
+                "mark_id": "TOYOTA",
+                "name": "Ractis",
+                "cyrillic_name": "Рактис",
+                "year_from": 2005,
+                "year_to": 2016,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_RAIZE",
+                "mark_id": "TOYOTA",
+                "name": "Raize",
+                "cyrillic_name": "Райз",
+                "year_from": 2019,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_RAUM",
+                "mark_id": "TOYOTA",
+                "name": "Raum",
+                "cyrillic_name": "Раум",
+                "year_from": 1997,
+                "year_to": 2011,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_RAV_4",
+                "mark_id": "TOYOTA",
+                "name": "RAV4",
+                "cyrillic_name": "Рав4",
+                "year_from": 1994,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_REGIUS",
+                "mark_id": "TOYOTA",
+                "name": "Regius",
+                "cyrillic_name": "Региус",
+                "year_from": 1997,
+                "year_to": 2002,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_REGIUSACE",
+                "mark_id": "TOYOTA",
+                "name": "Regius Ace",
+                "cyrillic_name": "Региус Эйс",
+                "year_from": 1999,
+                "year_to": 2020,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_REIZ",
+                "mark_id": "TOYOTA",
+                "name": "Reiz",
+                "cyrillic_name": "Рейз",
+                "year_from": 2005,
+                "year_to": 2017,
+                "class": "E",
+                "updated_at": "2026-02-11 13:29:26"
+            },
+            {
+                "id": "TOYOTA_ROOMY",
+                "mark_id": "TOYOTA",
+                "name": "Roomy",
+                "cyrillic_name": "Руми",
+                "year_from": 2016,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_RUMION",
+                "mark_id": "TOYOTA",
+                "name": "Rumion",
+                "cyrillic_name": "Румион",
+                "year_from": 2021,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2026-03-02 09:17:38"
+            },
+            {
+                "id": "TOYOTA_RUSH",
+                "mark_id": "TOYOTA",
+                "name": "Rush",
+                "cyrillic_name": "Раш",
+                "year_from": 2006,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SAI",
+                "mark_id": "TOYOTA",
+                "name": "Sai",
+                "cyrillic_name": "сай",
+                "year_from": 2009,
+                "year_to": 2017,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SCEPTER_SEDAN",
+                "mark_id": "TOYOTA",
+                "name": "Scepter",
+                "cyrillic_name": "Сцептер",
+                "year_from": 1992,
+                "year_to": 1996,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SEQUOIA",
+                "mark_id": "TOYOTA",
+                "name": "Sequoia",
+                "cyrillic_name": "Секвойя",
+                "year_from": 2000,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SERA",
+                "mark_id": "TOYOTA",
+                "name": "Sera",
+                "cyrillic_name": "Сера",
+                "year_from": 1990,
+                "year_to": 1994,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SIENNA",
+                "mark_id": "TOYOTA",
+                "name": "Sienna",
+                "cyrillic_name": "Сиенна",
+                "year_from": 1997,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SIENTA",
+                "mark_id": "TOYOTA",
+                "name": "Sienta",
+                "cyrillic_name": "Сиента",
+                "year_from": 2003,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SOARER",
+                "mark_id": "TOYOTA",
+                "name": "Soarer",
+                "cyrillic_name": "Соарер",
+                "year_from": 1981,
+                "year_to": 2005,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SOLUNA",
+                "mark_id": "TOYOTA",
+                "name": "Soluna",
+                "cyrillic_name": "Солуна",
+                "year_from": 1996,
+                "year_to": 2003,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPADE",
+                "mark_id": "TOYOTA",
+                "name": "Spade",
+                "cyrillic_name": "Спейд",
+                "year_from": 2012,
+                "year_to": 2020,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPARKY",
+                "mark_id": "TOYOTA",
+                "name": "Sparky",
+                "cyrillic_name": "Спарки",
+                "year_from": 2000,
+                "year_to": 2003,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPORTS_800",
+                "mark_id": "TOYOTA",
+                "name": "Sports 800",
+                "cyrillic_name": "Спортс 800",
+                "year_from": 1965,
+                "year_to": 1969,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPRINTER",
+                "mark_id": "TOYOTA",
+                "name": "Sprinter",
+                "cyrillic_name": "Спринтер",
+                "year_from": 1974,
+                "year_to": 2002,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPRINTER_CARIB",
+                "mark_id": "TOYOTA",
+                "name": "Sprinter Carib",
+                "cyrillic_name": "Спринтер Кариб",
+                "year_from": 1982,
+                "year_to": 2002,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPRINTER_MARINO",
+                "mark_id": "TOYOTA",
+                "name": "Sprinter Marino",
+                "cyrillic_name": "Спринтер Марино",
+                "year_from": 1992,
+                "year_to": 1998,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SPRINTER_TRUENO",
+                "mark_id": "TOYOTA",
+                "name": "Sprinter Trueno",
+                "cyrillic_name": "Спринтер Труэно",
+                "year_from": 1983,
+                "year_to": 2000,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_STARLET",
+                "mark_id": "TOYOTA",
+                "name": "Starlet",
+                "cyrillic_name": "Старлет",
+                "year_from": 1978,
+                "year_to": 1999,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_STARLET_CROSS",
+                "mark_id": "TOYOTA",
+                "name": "Starlet Cross",
+                "cyrillic_name": "Старлет Кросс",
+                "year_from": 2024,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SUCCEED",
+                "mark_id": "TOYOTA",
+                "name": "Succeed",
+                "cyrillic_name": "Саксид",
+                "year_from": 2002,
+                "year_to": 2020,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_SUPRA",
+                "mark_id": "TOYOTA",
+                "name": "Supra",
+                "cyrillic_name": "Супра",
+                "year_from": 1986,
+                "year_to": 2026,
+                "class": "S",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_T100",
+                "mark_id": "TOYOTA",
+                "name": "T100",
+                "cyrillic_name": "Т100",
+                "year_from": 1992,
+                "year_to": 1998,
+                "class": "J",
+                "updated_at": "2026-08-07 14:26:51"
+            },
+            {
+                "id": "TOYOTA_TACOMA",
+                "mark_id": "TOYOTA",
+                "name": "Tacoma",
+                "cyrillic_name": "Такома",
+                "year_from": 1995,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_TANK",
+                "mark_id": "TOYOTA",
+                "name": "Tank",
+                "cyrillic_name": "Танк",
+                "year_from": 2016,
+                "year_to": 2020,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_TERCEL",
+                "mark_id": "TOYOTA",
+                "name": "Tercel",
+                "cyrillic_name": "Терсел",
+                "year_from": 1978,
+                "year_to": 1999,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_TOURING_HIACE",
+                "mark_id": "TOYOTA",
+                "name": "Touring HiAce",
+                "cyrillic_name": "Туринг Хайэс",
+                "year_from": 1999,
+                "year_to": 2002,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_TOWN_ACE",
+                "mark_id": "TOYOTA",
+                "name": "Town Ace",
+                "cyrillic_name": "Таун Эйс",
+                "year_from": 1976,
+                "year_to": 2020,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_TUNDRA",
+                "mark_id": "TOYOTA",
+                "name": "Tundra",
+                "cyrillic_name": "Тундра",
+                "year_from": 1999,
+                "year_to": 2026,
+                "class": "J",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_URBAN_CRUISER",
+                "mark_id": "TOYOTA",
+                "name": "Urban Cruiser",
+                "cyrillic_name": "Урбан Крузер",
+                "year_from": 2009,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_URBAN_CRUISER_TAISOR",
+                "mark_id": "TOYOTA",
+                "name": "Urban Cruiser Taisor",
+                "cyrillic_name": "Урбан Крузер Тэйсор",
+                "year_from": 2024,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VANGUARD",
+                "mark_id": "TOYOTA",
+                "name": "Vanguard",
+                "cyrillic_name": "Вангуард",
+                "year_from": 2007,
+                "year_to": 2013,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VELLFIRE",
+                "mark_id": "TOYOTA",
+                "name": "Vellfire",
+                "cyrillic_name": "Веллфайр",
+                "year_from": 2008,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VELOZ",
+                "mark_id": "TOYOTA",
+                "name": "Veloz",
+                "cyrillic_name": "Велоз",
+                "year_from": 2021,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VENZA",
+                "mark_id": "TOYOTA",
+                "name": "Venza",
+                "cyrillic_name": "Венза",
+                "year_from": 2008,
+                "year_to": 2026,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VEROSSA",
+                "mark_id": "TOYOTA",
+                "name": "Verossa",
+                "cyrillic_name": "Веросса",
+                "year_from": 2001,
+                "year_to": 2004,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VERSO",
+                "mark_id": "TOYOTA",
+                "name": "Verso",
+                "cyrillic_name": "Версо",
+                "year_from": 2009,
+                "year_to": 2018,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VERSO_S",
+                "mark_id": "TOYOTA",
+                "name": "Verso-S",
+                "cyrillic_name": "Версо-С",
+                "year_from": 2010,
+                "year_to": 2018,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VIOS",
+                "mark_id": "TOYOTA",
+                "name": "Vios",
+                "cyrillic_name": "Виос",
+                "year_from": 2003,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VISTA",
+                "mark_id": "TOYOTA",
+                "name": "Vista",
+                "cyrillic_name": "Виста",
+                "year_from": 1982,
+                "year_to": 2003,
+                "class": "D",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VITZ",
+                "mark_id": "TOYOTA",
+                "name": "Vitz",
+                "cyrillic_name": "Витц",
+                "year_from": 1999,
+                "year_to": 2020,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VOLTZ",
+                "mark_id": "TOYOTA",
+                "name": "Voltz",
+                "cyrillic_name": "Вольтз",
+                "year_from": 2002,
+                "year_to": 2004,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_VOXY",
+                "mark_id": "TOYOTA",
+                "name": "Voxy",
+                "cyrillic_name": "Вокси",
+                "year_from": 2001,
+                "year_to": 2026,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_WIGO",
+                "mark_id": "TOYOTA",
+                "name": "Wigo",
+                "cyrillic_name": "Виго",
+                "year_from": 2014,
+                "year_to": 2026,
+                "class": "A",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_WILDLANDER",
+                "mark_id": "TOYOTA",
+                "name": "Wildlander",
+                "cyrillic_name": "Вайлдлендер",
+                "year_from": 2020,
+                "year_to": 2026,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_WILL",
+                "mark_id": "TOYOTA",
+                "name": "WiLL",
+                "cyrillic_name": "Вилл",
+                "year_from": 2000,
+                "year_to": 2004,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_WILL_CYPHA",
+                "mark_id": "TOYOTA",
+                "name": "WiLL Cypha",
+                "cyrillic_name": "вилл сифа",
+                "year_from": 2002,
+                "year_to": 2005,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_WINDOM",
+                "mark_id": "TOYOTA",
+                "name": "Windom",
+                "cyrillic_name": "Виндом",
+                "year_from": 1991,
+                "year_to": 2006,
+                "class": "E",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_WISH",
+                "mark_id": "TOYOTA",
+                "name": "Wish",
+                "cyrillic_name": "Виш",
+                "year_from": 2003,
+                "year_to": 2017,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_XA",
+                "mark_id": "TOYOTA",
+                "name": "xA",
+                "cyrillic_name": "ха",
+                "year_from": 2006,
+                "year_to": 2007,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_YARIS",
+                "mark_id": "TOYOTA",
+                "name": "Yaris",
+                "cyrillic_name": "Ярис",
+                "year_from": 1999,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_YARIS_CROSS",
+                "mark_id": "TOYOTA",
+                "name": "Yaris Cross",
+                "cyrillic_name": "Ярис Кросс",
+                "year_from": 2020,
+                "year_to": 2026,
+                "class": "B",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_YARIS_VERSO",
+                "mark_id": "TOYOTA",
+                "name": "Yaris Verso",
+                "cyrillic_name": "Ярис Версо",
+                "year_from": 1999,
+                "year_to": 2006,
+                "class": "M",
+                "updated_at": "2025-07-26 16:51:01"
+            },
+            {
+                "id": "TOYOTA_ZELAS",
+                "mark_id": "TOYOTA",
+                "name": "Zelas",
+                "cyrillic_name": "Зелас",
+                "year_from": 2010,
+                "year_to": 2016,
+                "class": "C",
+                "updated_at": "2025-07-26 16:51:01"
+            }
+        ]
+    }
+]
