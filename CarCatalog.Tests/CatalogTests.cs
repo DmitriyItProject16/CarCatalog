@@ -156,6 +156,36 @@ public class CatalogTests : IDisposable
     }
 
     [Fact]
+    public async Task Export_returns_filtered_json_compatible_with_import()
+    {
+        await Import($"[{Mark()},{Mark("OTHER")}]");
+        var client = _app.CreateClient();
+
+        var response = await client.GetAsync("/cars/export?mark=TEST&powerFrom=200");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("attachment", response.Content.Headers.ContentDisposition?.DispositionType);
+        Assert.EndsWith(".json", response.Content.Headers.ContentDisposition?.FileName?.Trim('"'));
+
+        var json = await response.Content.ReadAsStringAsync();
+        Assert.Contains("\"cyrillic_name\": \"Теста\"", json);
+        Assert.Contains("\"complectation_id\": \"TEST-b\"", json);
+        Assert.DoesNotContain("TEST-a", json);
+        Assert.DoesNotContain("OTHER", json);
+
+        // Выгруженный JSON можно загрузить обратно без изменений.
+        Assert.Equal(new ImportResult(1, 0, 1, 0, 0, 0, 1), await Import(json));
+    }
+
+    [Fact]
+    public async Task Export_matches_search_model_normalization()
+    {
+        await Import($"[{Mark()},{Mark("OTHER")}]");
+        var exported = await Query(q => q.ExportAsync(new CatalogFilter { Model = "OTHER_ONE" }));
+        Assert.Equal(2, exported.Count);
+    }
+
+    [Fact]
     public async Task Pages_render()
     {
         var client = _app.CreateClient();
@@ -163,7 +193,10 @@ public class CatalogTests : IDisposable
         await Import($"[{Mark()}]");
 
         Assert.Contains("TEST_ONE", await client.GetStringAsync("/models?specs=with"));
-        Assert.Contains("/cars/TEST-a", await client.GetStringAsync("/?mark=TEST&sort=price"));
+        var filteredPage = await client.GetStringAsync("/?mark=TEST&sort=price");
+        Assert.Contains("/cars/TEST-a", filteredPage);
+        Assert.Contains("href=\"/cars/export?mark=TEST&amp;sort=price\"", filteredPage);
+        Assert.DoesNotContain("/cars/export", await client.GetStringAsync("/?q=нет+такого"));
         Assert.Contains("8,1", WebUtility.HtmlDecode(await client.GetStringAsync("/cars/TEST-a")));
         Assert.Contains("data-compare-ids=\"TEST-a,TEST-b\"", await client.GetStringAsync("/compare?ids=TEST-a,TEST-b"));
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/cars/unknown")).StatusCode);

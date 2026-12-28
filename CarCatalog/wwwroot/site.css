@@ -44,6 +44,8 @@ select:disabled { color: var(--muted); background: var(--bg); }
 .filter-fields { display: grid; gap: 14px; }
 .actions { display: flex; gap: 4px; }
 .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 14px 0; }
+.results-bar p { margin: 0; }
 .models-toolbar { grid-template-columns: minmax(0, 1fr) 220px 220px auto; margin-top: 16px; }
 code { font: 13px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 table { border-collapse: collapse; }
