@@ -1,0 +1,494 @@
+[
+  {
+    "id": "TOYOTA",
+    "name": "Toyota",
+    "cyrillic_name": "Тойота",
+    "country": "Япония",
+    "models": [
+      {
+        "id": "TOYOTA_COROLLA",
+        "name": "Corolla",
+        "cyrillic_name": "Королла",
+        "class": "C",
+        "year_from": 1966,
+        "year_to": 2026,
+        "generations": [
+          {
+            "id": "E100",
+            "name": "E100",
+            "year_from": 1991,
+            "year_to": 1998,
+            "configurations": [
+              {
+                "id": "E100_SEDAN",
+                "name": "Седан 4 дв.",
+                "body_type": "SEDAN",
+                "modifications": [
+                  {
+                    "complectation_id": "E100_SEDAN_4AFE",
+                    "name": "1.6 MT (106 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "4A-FE",
+                      "displacement": 1587,
+                      "power": 106,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4270,
+                      "wheel_base": 2465,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E100_SEDAN_5AFE",
+                    "name": "1.5 AT (105 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "5A-FE",
+                      "displacement": 1498,
+                      "power": 105,
+                      "transmission": "Автомат",
+                      "gear_value": 4,
+                      "drive": "FF",
+                      "body_size": 4270,
+                      "wheel_base": 2465,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E100_SEDAN_2C",
+                    "name": "2.0 D MT (72 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Дизельный",
+                      "engine_code": "2C",
+                      "displacement": 1974,
+                      "power": 72,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4270,
+                      "wheel_base": 2465,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "E100_HATCHBACK",
+                "name": "Хэтчбек 3 дв.",
+                "body_type": "HATCHBACK_3_DOORS",
+                "modifications": [
+                  {
+                    "complectation_id": "E100_HATCH_4EFE",
+                    "name": "1.3 MT (88 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "4E-FE",
+                      "displacement": 1331,
+                      "power": 88,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4095,
+                      "wheel_base": 2465,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "E120",
+            "name": "E120",
+            "year_from": 2000,
+            "year_to": 2006,
+            "configurations": [
+              {
+                "id": "E120_SEDAN",
+                "name": "Седан 4 дв.",
+                "body_type": "SEDAN",
+                "modifications": [
+                  {
+                    "complectation_id": "E120_SEDAN_3ZZFE",
+                    "name": "1.6 MT (110 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "3ZZ-FE",
+                      "displacement": 1598,
+                      "power": 110,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4530,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E120_SEDAN_1ZZFE",
+                    "name": "1.8 AT (136 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "1ZZ-FE",
+                      "displacement": 1794,
+                      "power": 136,
+                      "transmission": "Автомат",
+                      "gear_value": 4,
+                      "drive": "FF",
+                      "body_size": 4530,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E120_SEDAN_1CDFTV",
+                    "name": "2.0 D-4D MT (116 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Дизельный",
+                      "engine_code": "1CD-FTV",
+                      "displacement": 1995,
+                      "power": 116,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4530,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "E120_HATCHBACK",
+                "name": "Хэтчбек 3 дв. (T-Sport)",
+                "body_type": "HATCHBACK_3_DOORS",
+                "modifications": [
+                  {
+                    "complectation_id": "E120_HATCH_2ZZGE",
+                    "name": "1.8 MT (192 л.с.)",
+                    "group_name": "T-Sport",
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "2ZZ-GE",
+                      "displacement": 1796,
+                      "power": 192,
+                      "transmission": "Механика",
+                      "gear_value": 6,
+                      "drive": "FF",
+                      "body_size": 4180,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "E150",
+            "name": "E150",
+            "year_from": 2006,
+            "year_to": 2013,
+            "configurations": [
+              {
+                "id": "E150_SEDAN",
+                "name": "Седан 4 дв.",
+                "body_type": "SEDAN",
+                "modifications": [
+                  {
+                    "complectation_id": "E150_SEDAN_1ZRFE",
+                    "name": "1.6 MT (124 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "1ZR-FE",
+                      "displacement": 1598,
+                      "power": 124,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4540,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E150_SEDAN_1NDTV",
+                    "name": "1.4 D-4D MT (90 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Дизельный",
+                      "engine_code": "1ND-TV",
+                      "displacement": 1364,
+                      "power": 90,
+                      "transmission": "Механика",
+                      "gear_value": 5,
+                      "drive": "FF",
+                      "body_size": 4540,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E150_SEDAN_2ZRFE",
+                    "name": "1.8 AT (136 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "2ZR-FE",
+                      "displacement": 1798,
+                      "power": 136,
+                      "transmission": "Автомат",
+                      "gear_value": 4,
+                      "drive": "FF",
+                      "body_size": 4540,
+                      "wheel_base": 2600,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "E170",
+            "name": "E170",
+            "year_from": 2013,
+            "year_to": 2019,
+            "configurations": [
+              {
+                "id": "E170_SEDAN",
+                "name": "Седан 4 дв.",
+                "body_type": "SEDAN",
+                "modifications": [
+                  {
+                    "complectation_id": "E170_SEDAN_1NRFE",
+                    "name": "1.3 MT (99 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "1NR-FE",
+                      "displacement": 1329,
+                      "power": 99,
+                      "transmission": "Механика",
+                      "gear_value": 6,
+                      "drive": "FF",
+                      "body_size": 4620,
+                      "wheel_base": 2700,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E170_SEDAN_1ZRFAE",
+                    "name": "1.6 CVT (132 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "1ZR-FAE",
+                      "displacement": 1598,
+                      "power": 132,
+                      "transmission": "Вариатор",
+                      "gear_value": null,
+                      "drive": "FF",
+                      "body_size": 4620,
+                      "wheel_base": 2700,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E170_SEDAN_2ZRFAE",
+                    "name": "1.8 CVT (141 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "2ZR-FAE",
+                      "displacement": 1798,
+                      "power": 141,
+                      "transmission": "Вариатор",
+                      "gear_value": null,
+                      "drive": "FF",
+                      "body_size": 4620,
+                      "wheel_base": 2700,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "E210",
+            "name": "E210",
+            "year_from": 2018,
+            "year_to": 2026,
+            "configurations": [
+              {
+                "id": "E210_SEDAN",
+                "name": "Седан 4 дв.",
+                "body_type": "SEDAN",
+                "modifications": [
+                  {
+                    "complectation_id": "E210_SEDAN_8NRFTS",
+                    "name": "1.2 turbo CVT (116 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "8NR-FTS",
+                      "displacement": 1197,
+                      "power": 116,
+                      "transmission": "Вариатор",
+                      "gear_value": null,
+                      "drive": "FF",
+                      "body_size": 4630,
+                      "wheel_base": 2700,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E210_SEDAN_2ZRFAE",
+                    "name": "1.8 CVT (140 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "2ZR-FAE",
+                      "displacement": 1798,
+                      "power": 140,
+                      "transmission": "Вариатор",
+                      "gear_value": null,
+                      "drive": "FF",
+                      "body_size": 4630,
+                      "wheel_base": 2700,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  },
+                  {
+                    "complectation_id": "E210_SEDAN_2ZRFXE",
+                    "name": "1.8 Hybrid eCVT (122 л.с.)",
+                    "group_name": "Hybrid",
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Гибрид",
+                      "engine_code": "2ZR-FXE",
+                      "displacement": 1798,
+                      "power": 122,
+                      "transmission": "eCVT",
+                      "gear_value": null,
+                      "drive": "FF",
+                      "body_size": 4630,
+                      "wheel_base": 2700,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "E210_HATCHBACK",
+                "name": "Хэтчбек 5 дв.",
+                "body_type": "HATCHBACK_5_DOORS",
+                "modifications": [
+                  {
+                    "complectation_id": "E210_HATCH_2ZRFAE",
+                    "name": "1.8 CVT (140 л.с.)",
+                    "group_name": null,
+                    "offers_price_from": null,
+                    "offers_price_to": null,
+                    "options": [],
+                    "specifications": {
+                      "engine_type": "Бензиновый",
+                      "engine_code": "2ZR-FAE",
+                      "displacement": 1798,
+                      "power": 140,
+                      "transmission": "Вариатор",
+                      "gear_value": null,
+                      "drive": "FF",
+                      "body_size": 4370,
+                      "wheel_base": 2640,
+                      "seats": "5",
+                      "country": "Япония"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
