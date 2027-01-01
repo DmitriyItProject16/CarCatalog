@@ -34,7 +34,12 @@
             <dl>
                 @foreach (var row in block.Rows)
                 {
-                    <div><dt>@row.Label</dt><dd>@row.Value</dd></div>
+                    var specHref = $"/?spec={Uri.EscapeDataString(row.Key)}&specValue={Uri.EscapeDataString(row.RawValue)}";
+                    var specTitle = $"Показать все авто с характеристикой «{row.Label}: {row.Value}»";
+                    <div>
+                        <dt><a class="spec-label-link" href="@specHref" title="@specTitle">@row.Label</a></dt>
+                        <dd><a class="spec-link" href="@specHref" title="@specTitle">@row.Value</a></dd>
+                    </div>
                 }
             </dl>
         </section>

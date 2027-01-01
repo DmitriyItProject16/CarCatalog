@@ -1,5 +1,5 @@
 (() => {
-  const MAX = 5;
+  const MAX = 10;
   const KEY = 'compare';
   const read = () => {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }

@@ -17,8 +17,12 @@ public class CatalogFilter
     public int? PowerTo { get; set; }
     public int? PriceFrom { get; set; }
     public int? PriceTo { get; set; }
+    public string? Spec { get; set; }
+    public string? SpecValue { get; set; }
     public string? Sort { get; set; }
     public int Page { get; set; } = 1;
+
+    public bool HasSpecFilter => !string.IsNullOrWhiteSpace(Spec) && !string.IsNullOrWhiteSpace(SpecValue);
 
     public Dictionary<string, string?> ToRoute(int page) => new()
     {
@@ -27,8 +31,17 @@ public class CatalogFilter
         ["yearFrom"] = YearFrom?.ToString(), ["yearTo"] = YearTo?.ToString(),
         ["powerFrom"] = PowerFrom?.ToString(), ["powerTo"] = PowerTo?.ToString(),
         ["priceFrom"] = PriceFrom?.ToString(), ["priceTo"] = PriceTo?.ToString(),
+        ["spec"] = Spec, ["specValue"] = SpecValue,
         ["sort"] = Sort, ["page"] = page > 1 ? page.ToString() : null,
     };
+
+    public Dictionary<string, string?> WithoutSpec()
+    {
+        var route = ToRoute(1);
+        route["spec"] = null;
+        route["specValue"] = null;
+        return route;
+    }
 }
 
 public record Choice(string Value, string Label);
@@ -67,7 +80,7 @@ public record ModelRow(
 public record ModelListViewModel(
     ModelFilter Filter, IReadOnlyList<ModelRow> Rows, int Total, int WithSpecs, int PageCount, IReadOnlyList<Choice> Marks);
 
-public record SpecRow(string Label, string Value);
+public record SpecRow(string Key, string Label, string Value, string RawValue);
 
 public record SpecSection(string Name, IReadOnlyList<SpecRow> Rows);
 
@@ -77,7 +90,11 @@ public record CarViewModel(
     IReadOnlyList<IGrouping<string, OptionDefinition>> Options,
     IReadOnlyList<Car> Siblings);
 
-public record CompareRow(string Label, IReadOnlyList<string?> Values)
+public record CompareRow(
+    string Label,
+    IReadOnlyList<string?> Values,
+    string? SpecKey = null,
+    IReadOnlyList<string?>? RawValues = null)
 {
     public bool Differs => Values.Distinct().Count() > 1;
 }

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using CarCatalog.Models;
 
@@ -102,7 +103,8 @@ public static class SpecCatalog
 
     public static readonly OptionDefinition[] Options = LoadOptions();
 
-    private static readonly HashSet<string> KnownSpecs = Groups.SelectMany(g => g.Specs).Select(s => s.Key).ToHashSet();
+    private static readonly Dictionary<string, SpecDefinition> SpecsByKey = Groups.SelectMany(g => g.Specs).ToDictionary(s => s.Key);
+    private static readonly HashSet<string> KnownSpecs = SpecsByKey.Keys.ToHashSet();
     private static readonly HashSet<string> KnownOptions = Options.Select(o => o.Key).ToHashSet();
 
     private static readonly Dictionary<string, string> BodyTypes = new()
@@ -155,6 +157,50 @@ public static class SpecCatalog
         return Options.Where(o => present.Contains(o.Key))
             .Concat(present.Where(k => !KnownOptions.Contains(k)).Order().Select(k => new OptionDefinition(k, k, OtherGroup)))
             .GroupBy(o => o.Group);
+    }
+
+    public static string SpecLabel(string key) => SpecsByKey.TryGetValue(key, out var spec) ? spec.Label : key;
+
+    public static string? RawValue(JsonElement value)
+    {
+        var text = value.ValueKind switch
+        {
+            JsonValueKind.Number when value.TryGetDecimal(out var n) => n.ToString("0.###", CultureInfo.InvariantCulture),
+            JsonValueKind.True => "true",
+            JsonValueKind.False => "false",
+            JsonValueKind.Array => string.Join(", ", value.EnumerateArray().Select(e => e.ToString())),
+            JsonValueKind.Null or JsonValueKind.Undefined => null,
+            _ => value.ToString(),
+        };
+        return string.IsNullOrWhiteSpace(text) ? null : text;
+    }
+
+    public static string? RawValue(SpecDefinition spec, IReadOnlyDictionary<string, JsonElement> values)
+    {
+        if (!values.TryGetValue(spec.Key, out var value)) return null;
+        var raw = RawValue(value);
+        if (raw is null || (spec.ZeroIsEmpty && raw == "0")) return null;
+        return raw;
+    }
+
+    public static string FormatRawValue(string key, string rawValue)
+    {
+        var text = rawValue switch
+        {
+            "true" => "да",
+            "false" => "нет",
+            _ when decimal.TryParse(rawValue, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) => n.ToString("0.###"),
+            _ => rawValue,
+        };
+        return SpecsByKey.TryGetValue(key, out var spec) && spec.Unit is not null ? $"{text} {spec.Unit}" : text;
+    }
+
+    public static bool MatchesSpec(string specsJson, string key, string expected)
+    {
+        using var doc = JsonDocument.Parse(specsJson);
+        if (!doc.RootElement.TryGetProperty(key, out var val)) return false;
+        var raw = RawValue(val);
+        return raw is not null && string.Equals(raw, expected, StringComparison.OrdinalIgnoreCase);
     }
 
     public static string? Format(SpecDefinition spec, IReadOnlyDictionary<string, JsonElement> values)

@@ -30,6 +30,11 @@
     return;
 }
 <form class="catalog" method="get" action="/" data-filter>
+    @if (f.HasSpecFilter)
+    {
+        <input type="hidden" name="spec" value="@f.Spec" />
+        <input type="hidden" name="specValue" value="@f.SpecValue" />
+    }
     <aside class="filters">
         <details open data-filter-panel>
             <summary>Фильтры</summary>
@@ -61,6 +66,13 @@
                 }
             </select>
         </div>
+        @if (f.HasSpecFilter)
+        {
+            <div class="active-filter">
+                <span>Характеристика: <strong>@SpecCatalog.SpecLabel(f.Spec!)</strong> — @SpecCatalog.FormatRawValue(f.Spec!, f.SpecValue!)</span>
+                <a class="active-filter-clear" asp-action="Index" asp-all-route-data="@f.WithoutSpec()" aria-label="Сбросить фильтр по характеристике">×</a>
+            </div>
+        }
         <div class="results-bar">
             <p class="muted">Найдено: @Model.Total.ToString("N0")</p>
             @if (Model.Total > 0)

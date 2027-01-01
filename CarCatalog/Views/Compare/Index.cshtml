@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = "Сравнение";
     ViewData["Nav"] = "compare";
+    ViewData["MainClass"] = "wide";
     var ids = Model.Cars.Select(c => c.Id).ToList();
     string Without(string id) => "/compare?ids=" + string.Join(',', ids.Where(x => x != id).Select(Uri.EscapeDataString));
 }
@@ -63,9 +64,20 @@
     {
         <tr class="@(row.Differs ? "diff" : "same")">
             <th scope="row">@row.Label</th>
-            @foreach (var v in row.Values)
+            @for (var i = 0; i < row.Values.Count; i++)
             {
-                <td class="@(v is null or "нет" ? "none" : null)">@(v ?? "—")</td>
+                var v = row.Values[i];
+                var raw = row.RawValues is not null && i < row.RawValues.Count ? row.RawValues[i] : null;
+                <td class="@(v is null or "нет" ? "none" : null)">
+                    @if (v is not null && row.SpecKey is not null && raw is not null)
+                    {
+                        <a class="spec-link" href="/?spec=@Uri.EscapeDataString(row.SpecKey)&specValue=@Uri.EscapeDataString(raw)" title="Показать все авто с характеристикой «@row.Label: @v»">@v</a>
+                    }
+                    else
+                    {
+                        @(v ?? "—")
+                    }
+                </td>
             }
         </tr>
         await Task.CompletedTask;
