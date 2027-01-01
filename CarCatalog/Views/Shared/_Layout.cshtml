@@ -18,7 +18,7 @@
             <a href="/import" aria-current="@(ViewData["Nav"] as string == "import" ? "page" : null)">Импорт</a>
         </nav>
     </header>
-    <main>@RenderBody()</main>
+    <main class="@ViewData["MainClass"]">@RenderBody()</main>
     <div class="toast" role="status" data-toast hidden></div>
 </body>
 </html>

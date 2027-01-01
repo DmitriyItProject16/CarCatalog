@@ -8,7 +8,7 @@ public class CatalogQueries(CatalogDbContext db)
 {
     public const int PageSize = 50;
     public const int ModelPageSize = 100;
-    public const int MaxCompared = 5;
+    public const int MaxCompared = 10;
 
     private IQueryable<Car> CarsWithPath => db.Cars.AsNoTracking().Include(c => c.Configuration.Generation.Model.Mark);
 
@@ -21,10 +21,29 @@ public class CatalogQueries(CatalogDbContext db)
         if (models.All(m => m.Value != f.Model)) f.Model = null;
 
         var query = Sort(Filter(CarsWithPath, f), f.Sort);
-        var total = await query.CountAsync();
-        var pageCount = Math.Max(1, (total + PageSize - 1) / PageSize);
-        f.Page = Math.Clamp(f.Page, 1, pageCount);
-        var cars = await query.Skip((f.Page - 1) * PageSize).Take(PageSize).ToListAsync();
+        int total, pageCount;
+        List<Car> cars;
+        if (f.HasSpecFilter)
+        {
+            var candidates = await query.Select(c => new { c.Id, c.SpecsJson }).ToListAsync();
+            var matchedIds = candidates
+                .Where(c => SpecCatalog.MatchesSpec(c.SpecsJson, f.Spec!, f.SpecValue!))
+                .Select(c => c.Id)
+                .ToList();
+            total = matchedIds.Count;
+            pageCount = Math.Max(1, (total + PageSize - 1) / PageSize);
+            f.Page = Math.Clamp(f.Page, 1, pageCount);
+            var pageIds = matchedIds.Skip((f.Page - 1) * PageSize).Take(PageSize).ToList();
+            var found = pageIds.Count == 0 ? [] : await CarsWithPath.Where(c => pageIds.Contains(c.Id)).ToListAsync();
+            cars = found.OrderBy(c => pageIds.IndexOf(c.Id)).ToList();
+        }
+        else
+        {
+            total = await query.CountAsync();
+            pageCount = Math.Max(1, (total + PageSize - 1) / PageSize);
+            f.Page = Math.Clamp(f.Page, 1, pageCount);
+            cars = await query.Skip((f.Page - 1) * PageSize).Take(PageSize).ToListAsync();
+        }
 
         var bodies = await db.Configurations.Where(c => c.BodyType != null).Select(c => c.BodyType!).Distinct().ToListAsync();
 
@@ -46,6 +65,8 @@ public class CatalogQueries(CatalogDbContext db)
             f.Model = null;
 
         var cars = await Sort(Filter(CarsWithPath, f), f.Sort).ToListAsync(ct);
+        if (f.HasSpecFilter)
+            cars = cars.Where(c => SpecCatalog.MatchesSpec(c.SpecsJson, f.Spec!, f.SpecValue!)).ToList();
         return cars
             .GroupBy(c => c.Configuration.Generation.Model.Mark.Id)
             .Select(markGroup =>
@@ -118,9 +139,9 @@ public class CatalogQueries(CatalogDbContext db)
         var values = car.ReadSpecs();
         var specs = SpecCatalog.GroupsFor(values.Keys)
             .Select(g => new SpecSection(g.Name, g.Specs
-                .Select(s => (s.Label, Value: SpecCatalog.Format(s, values)))
-                .Where(r => r.Value is not null)
-                .Select(r => new SpecRow(r.Label, r.Value!)).ToList()))
+                .Select(s => (s.Key, s.Label, Value: SpecCatalog.Format(s, values), Raw: SpecCatalog.RawValue(s, values)))
+                .Where(r => r.Value is not null && r.Raw is not null)
+                .Select(r => new SpecRow(r.Key, r.Label, r.Value!, r.Raw!)).ToList()))
             .Where(s => s.Rows.Count > 0).ToList();
 
         var siblings = await CarsWithPath
@@ -139,7 +160,11 @@ public class CatalogQueries(CatalogDbContext db)
         var specs = cars.Select(c => c.ReadSpecs()).ToList();
         var specSections = SpecCatalog.GroupsFor(specs.SelectMany(s => s.Keys))
             .Select(g => new CompareSection(g.Name, g.Specs
-                .Select(s => new CompareRow(s.Label, specs.Select(v => SpecCatalog.Format(s, v)).ToList()))
+                .Select(s => new CompareRow(
+                    s.Label,
+                    specs.Select(v => SpecCatalog.Format(s, v)).ToList(),
+                    s.Key,
+                    specs.Select(v => SpecCatalog.RawValue(s, v)).ToList()))
                 .Where(r => r.Values.Any(v => v is not null)).ToList()))
             .Where(s => s.Rows.Count > 0).ToList();
 
@@ -173,6 +198,11 @@ public class CatalogQueries(CatalogDbContext db)
         if (f.PowerTo is not null) query = query.Where(c => c.Power <= f.PowerTo);
         if (f.PriceFrom is not null) query = query.Where(c => (c.PriceTo ?? c.PriceFrom) >= f.PriceFrom);
         if (f.PriceTo is not null) query = query.Where(c => (c.PriceFrom ?? c.PriceTo) <= f.PriceTo);
+        if (f.HasSpecFilter)
+        {
+            var specKeyToken = $"\"{f.Spec}\":";
+            query = query.Where(c => c.SpecsJson.Contains(specKeyToken));
+        }
         return query;
     }
 

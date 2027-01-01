@@ -186,6 +186,37 @@ public class CatalogTests : IDisposable
     }
 
     [Fact]
+    public async Task Compare_allows_up_to_ten_cars()
+    {
+        var marks = string.Join(',', Enumerable.Range(1, 6).Select(i => Mark($"M{i}")));
+        await Import($"[{marks}]");
+        var ids = Enumerable.Range(1, 6).SelectMany(i => new[] { $"M{i}-a", $"M{i}-b" }).ToList();
+
+        var result = await Query(q => q.CompareAsync(ids));
+        Assert.Equal(10, result.Cars.Count);
+        Assert.Equal(ids.Take(10), result.Cars.Select(c => c.Id));
+    }
+
+    [Fact]
+    public async Task Spec_filter_matches_cars_and_exports_same_subset()
+    {
+        await Import($"[{Mark(power: 150)},{Mark("OTHER", power: 200)}]");
+
+        var byPower = await Query(q => q.SearchAsync(new CatalogFilter { Spec = "power", SpecValue = "150" }));
+        Assert.Equal("TEST-a", Assert.Single(byPower.Cars).Id);
+
+        var byUnknown = await Query(q => q.SearchAsync(new CatalogFilter { Spec = "mystery", SpecValue = "X" }));
+        Assert.Equal(2, byUnknown.Total);
+
+        var byClearanceAndMark = await Query(q => q.SearchAsync(new CatalogFilter { Mark = "OTHER", Spec = "clearance", SpecValue = "238-251" }));
+        Assert.Equal("OTHER-a", Assert.Single(byClearanceAndMark.Cars).Id);
+
+        var exported = await Query(q => q.ExportAsync(new CatalogFilter { Spec = "power", SpecValue = "150" }));
+        var onlyCar = Assert.Single(exported).Models.Single().Generations!.Single().Configurations!.Single().Modifications!.Single();
+        Assert.Equal("TEST-a", onlyCar.ComplectationId);
+    }
+
+    [Fact]
     public async Task Pages_render()
     {
         var client = _app.CreateClient();
@@ -197,8 +228,21 @@ public class CatalogTests : IDisposable
         Assert.Contains("/cars/TEST-a", filteredPage);
         Assert.Contains("href=\"/cars/export?mark=TEST&amp;sort=price\"", filteredPage);
         Assert.DoesNotContain("/cars/export", await client.GetStringAsync("/?q=нет+такого"));
-        Assert.Contains("8,1", WebUtility.HtmlDecode(await client.GetStringAsync("/cars/TEST-a")));
-        Assert.Contains("data-compare-ids=\"TEST-a,TEST-b\"", await client.GetStringAsync("/compare?ids=TEST-a,TEST-b"));
+
+        var detailsHtml = WebUtility.HtmlDecode(await client.GetStringAsync("/cars/TEST-a"));
+        Assert.Contains("8,1", detailsHtml);
+        Assert.Contains("href=\"/?spec=power&specValue=150\"", detailsHtml);
+
+        var specPage = WebUtility.HtmlDecode(await client.GetStringAsync("/?spec=power&specValue=150"));
+        Assert.Contains("active-filter", specPage);
+        Assert.Contains("Мощность</strong> — 150 л.с.", specPage);
+        Assert.Contains("/cars/TEST-a", specPage);
+        Assert.DoesNotContain("/cars/TEST-b", specPage);
+
+        var compareHtml = WebUtility.HtmlDecode(await client.GetStringAsync("/compare?ids=TEST-a,TEST-b"));
+        Assert.Contains("class=\"wide\"", compareHtml);
+        Assert.Contains("data-compare-ids=\"TEST-a,TEST-b\"", compareHtml);
+        Assert.Contains("href=\"/?spec=power&specValue=150\"", compareHtml);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/cars/unknown")).StatusCode);
     }
 }
