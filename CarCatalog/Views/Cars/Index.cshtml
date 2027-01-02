@@ -1,8 +1,10 @@
+@using System.Globalization
 @model CatalogViewModel
 @{
     ViewData["Title"] = "Авто";
     ViewData["Nav"] = "catalog";
     var f = Model.Filter;
+    var options = f.OptionList;
     (string Value, string Label)[] sorts =
     [
         ("", "По марке и модели"), ("year", "Сначала новые"), ("power", "Сначала мощные"),
@@ -35,6 +37,10 @@
         <input type="hidden" name="spec" value="@f.Spec" />
         <input type="hidden" name="specValue" value="@f.SpecValue" />
     }
+    @if (options.Count > 1)
+    {
+        <input type="hidden" name="options" value="@string.Join(',', options)" />
+    }
     <aside class="filters">
         <details open data-filter-panel>
             <summary>Фильтры</summary>
@@ -45,9 +51,25 @@
                 <partial name="_Select" model='("engine", "Двигатель", "Любой", f.Engine, Model.Engines)' />
                 <partial name="_Select" model='("transmission", "Коробка", "Любая", f.Transmission, Model.Transmissions)' />
                 <partial name="_Select" model='("drive", "Привод", "Любой", f.Drive, Model.Drives)' />
+                @if (options.Count <= 1)
+                {
+                    <partial name="_Select" model='("options", "Опция", "Любая", options.FirstOrDefault(), Model.Options)' />
+                }
                 <partial name="_Range" model='("year", "Год выпуска", f.YearFrom, f.YearTo)' />
                 <partial name="_Range" model='("power", "Мощность, л.с.", f.PowerFrom, f.PowerTo)' />
                 <partial name="_Range" model='("price", "Цена, ₽", f.PriceFrom, f.PriceTo)' />
+                <details class="extra-filters" open="@(f.HasExtraSpecRanges)">
+                    <summary>Ещё характеристики</summary>
+                    <div class="filter-fields">
+                        <partial name="_Range" model='("clearance", "Клиренс, мм", f.ClearanceFrom, f.ClearanceTo)' />
+                        <fieldset class="field range">
+                            <legend>Расход, л/100 км</legend>
+                            <input type="number" min="0" step="0.1" name="consumptionFrom" value="@(f.ConsumptionFrom?.ToString("0.##", CultureInfo.InvariantCulture))" placeholder="от" aria-label="Расход, л/100 км, от" />
+                            <input type="number" min="0" step="0.1" name="consumptionTo" value="@(f.ConsumptionTo?.ToString("0.##", CultureInfo.InvariantCulture))" placeholder="до" aria-label="Расход, л/100 км, до" />
+                        </fieldset>
+                        <partial name="_Range" model='("boot", "Багажник, л", f.BootFrom, f.BootTo)' />
+                    </div>
+                </details>
                 <div class="actions">
                     <button class="button primary">Показать</button>
                     <a class="button quiet" href="/">Сбросить</a>
@@ -66,11 +88,23 @@
                 }
             </select>
         </div>
-        @if (f.HasSpecFilter)
+        @if (f.HasSpecFilter || options.Count > 0)
         {
-            <div class="active-filter">
-                <span>Характеристика: <strong>@SpecCatalog.SpecLabel(f.Spec!)</strong> — @SpecCatalog.FormatRawValue(f.Spec!, f.SpecValue!)</span>
-                <a class="active-filter-clear" asp-action="Index" asp-all-route-data="@f.WithoutSpec()" aria-label="Сбросить фильтр по характеристике">×</a>
+            <div class="active-filters">
+                @if (f.HasSpecFilter)
+                {
+                    <div class="active-filter">
+                        <span>Характеристика: <strong>@SpecCatalog.SpecLabel(f.Spec!)</strong> — @SpecCatalog.FormatRawValue(f.Spec!, f.SpecValue!)</span>
+                        <a class="active-filter-clear" asp-action="Index" asp-all-route-data="@f.WithoutSpec()" aria-label="Сбросить фильтр по характеристике">×</a>
+                    </div>
+                }
+                @foreach (var opt in options)
+                {
+                    <div class="active-filter">
+                        <span>Опция: <strong>@SpecCatalog.OptionLabel(opt)</strong></span>
+                        <a class="active-filter-clear" asp-action="Index" asp-all-route-data="@f.WithoutOption(opt)" aria-label="Сбросить опцию @SpecCatalog.OptionLabel(opt)">×</a>
+                    </div>
+                }
             </div>
         }
         <div class="results-bar">
@@ -113,20 +147,7 @@
                     }
                 </tbody>
             </table>
-            @if (Model.PageCount > 1)
-            {
-                <nav class="pager" aria-label="Страницы">
-                    @if (f.Page > 1)
-                    {
-                        <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page - 1)" rel="prev">Назад</a>
-                    }
-                    <span>Страница @f.Page из @Model.PageCount</span>
-                    @if (f.Page < Model.PageCount)
-                    {
-                        <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page + 1)" rel="next">Дальше</a>
-                    }
-                </nav>
-            }
+            <partial name="_Pager" model="new PagerViewModel(f.Page, Model.PageCount, f.ToRoute)" />
         }
     </section>
 </form>

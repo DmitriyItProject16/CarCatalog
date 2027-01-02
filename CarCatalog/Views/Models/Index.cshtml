@@ -67,17 +67,4 @@
         }
     </tbody>
 </table>
-@if (Model.PageCount > 1)
-{
-    <nav class="pager" aria-label="Страницы">
-        @if (f.Page > 1)
-        {
-            <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page - 1)" rel="prev">Назад</a>
-        }
-        <span>Страница @f.Page из @Model.PageCount</span>
-        @if (f.Page < Model.PageCount)
-        {
-            <a class="button" asp-action="Index" asp-all-route-data="@f.ToRoute(f.Page + 1)" rel="next">Дальше</a>
-        }
-    </nav>
-}
+<partial name="_Pager" model="new PagerViewModel(f.Page, Model.PageCount, f.ToRoute)" />

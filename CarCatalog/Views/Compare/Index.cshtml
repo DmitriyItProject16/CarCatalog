@@ -4,6 +4,7 @@
     ViewData["Nav"] = "compare";
     ViewData["MainClass"] = "wide";
     var ids = Model.Cars.Select(c => c.Id).ToList();
+    var encodedIds = string.Join(',', ids.Select(Uri.EscapeDataString));
     string Without(string id) => "/compare?ids=" + string.Join(',', ids.Where(x => x != id).Select(Uri.EscapeDataString));
 }
 @if (Model.Cars.Count == 0)
@@ -18,6 +19,9 @@
 <div class="compare-head" data-compare-ids="@string.Join(',', ids)">
     <h1>Сравнение</h1>
     <label class="check"><input type="checkbox" data-only-diff disabled="@(ids.Count < 2)" /> Только отличия</label>
+    <button type="button" class="button" data-compare-save hidden>Сохранить в мой список</button>
+    <a class="button" href="/compare/export/csv?ids=@encodedIds">Скачать CSV</a>
+    <a class="button" href="/compare/export/json?ids=@encodedIds">Скачать JSON</a>
     <a class="button" href="/">Добавить авто</a>
     <a class="button quiet" href="/compare?ids=" data-compare-clear>Очистить</a>
 </div>
@@ -42,7 +46,10 @@
         </thead>
         <tbody>
             @{
-                await Row(new("Цена", Model.Cars.Select(c => c.Price()).ToList()));
+                var priceBest = SpecCatalog.BestFlags(
+                    Model.Cars.Select(c => (double?)(c.PriceFrom is > 0 ? c.PriceFrom : c.PriceTo is > 0 ? c.PriceTo : null)).ToList(),
+                    SpecDirection.LowerIsBetter);
+                await Row(new("Цена", Model.Cars.Select(c => c.Price()).ToList(), BestFlags: priceBest));
                 await Row(new("Кузов", Model.Cars.Select(c => (string?)c.Configuration.Name).ToList()));
                 await Row(new("Годы выпуска", Model.Cars.Select(c => (string?)c.Years()).ToList()));
             }
@@ -68,7 +75,8 @@
             {
                 var v = row.Values[i];
                 var raw = row.RawValues is not null && i < row.RawValues.Count ? row.RawValues[i] : null;
-                <td class="@(v is null or "нет" ? "none" : null)">
+                var cellClass = row.IsBest(i) ? "best" : v is null or "нет" ? "none" : null;
+                <td class="@cellClass" title="@(row.IsBest(i) ? "Лучшее значение" : null)">
                     @if (v is not null && row.SpecKey is not null && raw is not null)
                     {
                         <a class="spec-link" href="/?spec=@Uri.EscapeDataString(row.SpecKey)&specValue=@Uri.EscapeDataString(raw)" title="Показать все авто с характеристикой «@row.Label: @v»">@v</a>
