@@ -1,10 +1,13 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using CarCatalog.Models;
 
 namespace CarCatalog.Services;
 
-public record SpecDefinition(string Key, string Label, string? Unit = null, bool ZeroIsEmpty = false);
+public enum SpecDirection { None, HigherIsBetter, LowerIsBetter }
+
+public record SpecDefinition(string Key, string Label, string? Unit = null, bool ZeroIsEmpty = false, SpecDirection Direction = SpecDirection.None);
 
 public record SpecGroup(string Name, SpecDefinition[] Specs);
 
@@ -22,16 +25,16 @@ public static class SpecCatalog
             new("country", "Страна марки"),
             new("auto_class", "Класс автомобиля"),
             new("doors_count", "Количество дверей"),
-            new("seats", "Количество мест"),
+            new("seats", "Количество мест", Direction: SpecDirection.HigherIsBetter),
             new("steering_wheel", "Расположение руля"),
         ]),
         new("Двигатель",
         [
             new("engine_type", "Тип двигателя"),
             new("displacement", "Объём двигателя", "см³", true),
-            new("power", "Мощность", "л.с."),
-            new("max_power", "Максимальная мощность"),
-            new("moment", "Максимальный крутящий момент"),
+            new("power", "Мощность", "л.с.", Direction: SpecDirection.HigherIsBetter),
+            new("max_power", "Максимальная мощность", Direction: SpecDirection.HigherIsBetter),
+            new("moment", "Максимальный крутящий момент", Direction: SpecDirection.HigherIsBetter),
             new("feeding", "Тип наддува"),
             new("engine_feeding", "Система питания"),
             new("engine_order", "Расположение двигателя"),
@@ -53,25 +56,25 @@ public static class SpecCatalog
         ]),
         new("Динамика и расход",
         [
-            new("max_speed", "Максимальная скорость", "км/ч"),
-            new("acceleration", "Разгон до 100 км/ч", "с"),
+            new("max_speed", "Максимальная скорость", "км/ч", Direction: SpecDirection.HigherIsBetter),
+            new("acceleration", "Разгон до 100 км/ч", "с", Direction: SpecDirection.LowerIsBetter),
             new("consumption", "Расход: город / трасса / смешанный", "л/100 км"),
-            new("consumption_mixed", "Расход в смешанном цикле", "л/100 км"),
+            new("consumption_mixed", "Расход в смешанном цикле", "л/100 км", Direction: SpecDirection.LowerIsBetter),
             new("consumption_calc", "Методика расчёта расхода"),
             new("petrol_type", "Марка топлива"),
             new("emission_euro_class", "Экологический класс"),
-            new("fuel_emission", "Выбросы CO₂", "г/км"),
+            new("fuel_emission", "Выбросы CO₂", "г/км", Direction: SpecDirection.LowerIsBetter),
         ]),
         new("Батарея и зарядка",
         [
-            new("battery_capacity", "Ёмкость батареи", "кВт⋅ч"),
-            new("battery_capacity_useful", "Доступная ёмкость батареи", "кВт⋅ч"),
+            new("battery_capacity", "Ёмкость батареи", "кВт⋅ч", Direction: SpecDirection.HigherIsBetter),
+            new("battery_capacity_useful", "Доступная ёмкость батареи", "кВт⋅ч", Direction: SpecDirection.HigherIsBetter),
             new("ev_battery_type", "Тип батареи"),
-            new("electric_range", "Запас хода на электричестве", "км"),
-            new("total_range", "Общий запас хода", "км"),
-            new("consumption_kwt", "Расход энергии", "кВт⋅ч/100 км"),
-            new("max_power_in", "Максимальная мощность зарядки", "кВт"),
-            new("quickcharge_time", "Время быстрой зарядки", "мин"),
+            new("electric_range", "Запас хода на электричестве", "км", Direction: SpecDirection.HigherIsBetter),
+            new("total_range", "Общий запас хода", "км", Direction: SpecDirection.HigherIsBetter),
+            new("consumption_kwt", "Расход энергии", "кВт⋅ч/100 км", Direction: SpecDirection.LowerIsBetter),
+            new("max_power_in", "Максимальная мощность зарядки", "кВт", Direction: SpecDirection.HigherIsBetter),
+            new("quickcharge_time", "Время быстрой зарядки", "мин", Direction: SpecDirection.LowerIsBetter),
             new("quickcharge_description", "Условия быстрой зарядки"),
             new("charging_port_types", "Разъёмы для зарядки"),
         ]),
@@ -81,12 +84,12 @@ public static class SpecCatalog
             new("width", "Ширина", "мм"),
             new("height", "Высота", "мм"),
             new("wheel_base", "Колёсная база", "мм"),
-            new("clearance", "Клиренс", "мм"),
+            new("clearance", "Клиренс", "мм", Direction: SpecDirection.HigherIsBetter),
             new("front_wheel_base", "Ширина передней колеи", "мм"),
             new("back_wheel_base", "Ширина задней колеи", "мм"),
-            new("boot_volume", "Объём багажника, мин/макс", "л"),
-            new("tank_volume", "Объём топливного бака", "л"),
-            new("weight", "Снаряжённая масса", "кг"),
+            new("boot_volume", "Объём багажника, мин/макс", "л", Direction: SpecDirection.HigherIsBetter),
+            new("tank_volume", "Объём топливного бака", "л", Direction: SpecDirection.HigherIsBetter),
+            new("weight", "Снаряжённая масса", "кг", Direction: SpecDirection.LowerIsBetter),
             new("full_weight", "Полная масса", "кг"),
         ]),
         new("Подвеска, тормоза, колёса",
@@ -104,8 +107,10 @@ public static class SpecCatalog
     public static readonly OptionDefinition[] Options = LoadOptions();
 
     private static readonly Dictionary<string, SpecDefinition> SpecsByKey = Groups.SelectMany(g => g.Specs).ToDictionary(s => s.Key);
+    private static readonly Dictionary<string, OptionDefinition> OptionsByKey = Options.ToDictionary(o => o.Key);
     private static readonly HashSet<string> KnownSpecs = SpecsByKey.Keys.ToHashSet();
-    private static readonly HashSet<string> KnownOptions = Options.Select(o => o.Key).ToHashSet();
+    private static readonly HashSet<string> KnownOptions = OptionsByKey.Keys.ToHashSet();
+    private static readonly Regex RangePattern = new(@"^\s*(\d+(?:[.,]\d+)?)\s*(?:[-–/]\s*(\d+(?:[.,]\d+)?))?", RegexOptions.Compiled);
 
     private static readonly Dictionary<string, string> BodyTypes = new()
     {
@@ -160,6 +165,71 @@ public static class SpecCatalog
     }
 
     public static string SpecLabel(string key) => SpecsByKey.TryGetValue(key, out var spec) ? spec.Label : key;
+
+    public static string OptionLabel(string key) => OptionsByKey.TryGetValue(key, out var opt) ? opt.Label : key;
+
+    public static bool TryParseRange(JsonElement value, out double min, out double max)
+    {
+        if (value.ValueKind == JsonValueKind.Number && value.TryGetDouble(out var n))
+        {
+            min = max = n;
+            return true;
+        }
+        return TryParseRange(RawValue(value), out min, out max);
+    }
+
+    public static bool TryParseRange(string? text, out double min, out double max)
+    {
+        min = max = 0;
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var match = RangePattern.Match(text);
+        if (!match.Success) return false;
+        if (!double.TryParse(match.Groups[1].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var first))
+            return false;
+        if (match.Groups[2].Success &&
+            double.TryParse(match.Groups[2].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var second))
+        {
+            min = Math.Min(first, second);
+            max = Math.Max(first, second);
+            return true;
+        }
+        min = max = first;
+        return true;
+    }
+
+    public static bool MatchesSpecRange(JsonElement root, string key, double? from, double? to)
+    {
+        if (from is null && to is null) return true;
+        if (!root.TryGetProperty(key, out var val)) return false;
+        if (!TryParseRange(val, out var min, out var max)) return false;
+        if (from is not null && max < from.Value) return false;
+        if (to is not null && min > to.Value) return false;
+        return true;
+    }
+
+    public static IReadOnlyList<bool>? BestFlags(SpecDefinition spec, IReadOnlyList<Dictionary<string, JsonElement>> specsList)
+    {
+        if (spec.Direction == SpecDirection.None) return null;
+        var nums = specsList.Select(v =>
+        {
+            if (!v.TryGetValue(spec.Key, out var el)) return (double?)null;
+            if (!TryParseRange(el, out var min, out var max)) return null;
+            if (spec.ZeroIsEmpty && min == 0 && max == 0) return null;
+            return spec.Direction == SpecDirection.HigherIsBetter ? max : min;
+        }).ToList();
+        return BestFlags(nums, spec.Direction);
+    }
+
+    public static IReadOnlyList<bool>? BestFlags(IReadOnlyList<double?> values, SpecDirection direction)
+    {
+        if (direction == SpecDirection.None) return null;
+        var present = values.Where(v => v.HasValue).Select(v => v!.Value).ToList();
+        if (present.Count < 2) return null;
+        var best = direction == SpecDirection.HigherIsBetter ? present.Max() : present.Min();
+        var worst = direction == SpecDirection.HigherIsBetter ? present.Min() : present.Max();
+        if (Math.Abs(best - worst) < 1e-9) return null;
+        return values.Select(v => v.HasValue && Math.Abs(v.Value - best) < 1e-9).ToList();
+    }
 
     public static string? RawValue(JsonElement value)
     {

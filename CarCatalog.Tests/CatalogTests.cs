@@ -242,7 +242,121 @@ public class CatalogTests : IDisposable
         var compareHtml = WebUtility.HtmlDecode(await client.GetStringAsync("/compare?ids=TEST-a,TEST-b"));
         Assert.Contains("class=\"wide\"", compareHtml);
         Assert.Contains("data-compare-ids=\"TEST-a,TEST-b\"", compareHtml);
+        Assert.Contains("data-compare-save", compareHtml);
+        Assert.Contains("/compare/export/csv?ids=TEST-a,TEST-b", compareHtml);
+        Assert.Contains("/compare/export/json?ids=TEST-a,TEST-b", compareHtml);
+        Assert.Contains("class=\"best\"", compareHtml);
         Assert.Contains("href=\"/?spec=power&specValue=150\"", compareHtml);
+        Assert.Contains("href=\"/?options=abs\"", detailsHtml);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/cars/unknown")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Dependent_filters_scope_to_selected_mark_and_clear_stale_values()
+    {
+        const string hatchbackMark = """
+            {"id":"HATCH","name":"Hatcha","models":[
+              {"id":"HATCH_1","name":"One","generations":[
+                {"id":"H-g","year_from":2022,"configurations":[
+                  {"id":"H-c","name":"Хэтчбек","body_type":"HATCHBACK","modifications":[
+                    {"complectation_id":"H-a","name":"1.5 MT","options":["esp"],
+                     "specifications":{"engine_type":"Дизель","transmission":"Механика","gear_type":"Передний","power":110}}
+                  ]}]}]}]}
+            """;
+        await Import($"[{Mark()},{hatchbackMark}]");
+
+        var all = await Query(q => q.SearchAsync(new CatalogFilter()));
+        Assert.Equal(2, all.Bodies.Count);
+        Assert.Equal(3, all.Engines.Count);
+
+        var scoped = await Query(q => q.SearchAsync(new CatalogFilter { Mark = "HATCH", Body = "SEDAN" }));
+        Assert.Single(scoped.Bodies);
+        Assert.Equal("HATCHBACK", scoped.Bodies[0].Value);
+        Assert.Single(scoped.Engines);
+        Assert.Equal("Дизель", scoped.Engines[0].Value);
+        Assert.Null(scoped.Filter.Body);
+        Assert.Single(scoped.Cars);
+        Assert.Equal(["esp"], scoped.Options.Select(o => o.Value));
+    }
+
+    [Fact]
+    public async Task Option_and_spec_range_filters_work_and_export_same_subset()
+    {
+        const string richMark = """
+            {"id":"RICH","name":"Rich","models":[
+              {"id":"RICH_1","name":"One","generations":[
+                {"id":"R-g","year_from":2023,"configurations":[
+                  {"id":"R-c","name":"Кроссовер","body_type":"ALLROAD","modifications":[
+                    {"complectation_id":"R-1","name":"2.0","options":["abs","esp"],
+                     "specifications":{"clearance":"238-251","consumption_mixed":7.6,"boot_volume":"182/520","power":180}},
+                    {"complectation_id":"R-2","name":"1.6","options":["abs"],
+                     "specifications":{"clearance":150,"consumption_mixed":5.4,"boot_volume":350,"power":120}}
+                  ]}]}]}]}
+            """;
+        await Import($"[{richMark}]");
+
+        var byOptions = await Query(q => q.SearchAsync(new CatalogFilter { Options = "abs,esp" }));
+        Assert.Equal("R-1", Assert.Single(byOptions.Cars).Id);
+
+        var byClearance = await Query(q => q.SearchAsync(new CatalogFilter { ClearanceFrom = 240 }));
+        Assert.Equal("R-1", Assert.Single(byClearance.Cars).Id);
+
+        var byConsumption = await Query(q => q.SearchAsync(new CatalogFilter { ConsumptionTo = 6.0 }));
+        Assert.Equal("R-2", Assert.Single(byConsumption.Cars).Id);
+
+        var byBoot = await Query(q => q.SearchAsync(new CatalogFilter { BootFrom = 400 }));
+        Assert.Equal("R-1", Assert.Single(byBoot.Cars).Id);
+
+        var exported = await Query(q => q.ExportAsync(new CatalogFilter { Options = "abs,esp", ClearanceFrom = 240 }));
+        var onlyCar = Assert.Single(exported).Models.Single().Generations!.Single().Configurations!.Single().Modifications!.Single();
+        Assert.Equal("R-1", onlyCar.ComplectationId);
+    }
+
+    [Fact]
+    public async Task Compare_highlights_best_values_and_exports_csv_and_json()
+    {
+        await Import($"[{Mark()}]");
+        var result = await Query(q => q.CompareAsync(["TEST-a", "TEST-b"]));
+        var rows = result.Specs.SelectMany(s => s.Rows).ToDictionary(r => r.Label);
+
+        Assert.False(rows["Мощность"].IsBest(0));
+        Assert.True(rows["Мощность"].IsBest(1));
+        Assert.False(rows["Привод"].IsBest(0));
+        Assert.False(rows["Привод"].IsBest(1));
+
+        var client = _app.CreateClient();
+        var csvResp = await client.GetAsync("/compare/export/csv?ids=TEST-a,TEST-b");
+        Assert.Equal(HttpStatusCode.OK, csvResp.StatusCode);
+        Assert.Equal("text/csv", csvResp.Content.Headers.ContentType?.MediaType);
+        var csv = await csvResp.Content.ReadAsStringAsync();
+        Assert.Contains("Раздел,Характеристика", csv);
+        Assert.Contains("Мощность,150 л.с.,300 л.с.", csv);
+
+        var jsonResp = await client.GetAsync("/compare/export/json?ids=TEST-a,TEST-b");
+        Assert.Equal(HttpStatusCode.OK, jsonResp.StatusCode);
+        Assert.Equal("application/json", jsonResp.Content.Headers.ContentType?.MediaType);
+        var json = await jsonResp.Content.ReadAsStringAsync();
+        Assert.Contains("\"TEST-a\"", json);
+        Assert.Contains("\"TEST-b\"", json);
+        Assert.Contains("Мощность", json);
+
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/compare/export/csv?ids=")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/compare/export/json?ids=unknown")).StatusCode);
+    }
+
+    [Fact]
+    public void Pager_computes_page_numbers_with_ellipsis()
+    {
+        var small = new PagerViewModel(2, 5, _ => []);
+        Assert.Equal([1, 2, 3, 4, 5], small.Pages());
+
+        var middle = new PagerViewModel(10, 20, _ => []);
+        Assert.Equal([1, null, 8, 9, 10, 11, 12, null, 20], middle.Pages());
+
+        var start = new PagerViewModel(2, 20, _ => []);
+        Assert.Equal([1, 2, 3, 4, null, 20], start.Pages());
+
+        var end = new PagerViewModel(19, 20, _ => []);
+        Assert.Equal([1, null, 17, 18, 19, 20], end.Pages());
     }
 }

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using CarCatalog.Data;
 using CarCatalog.Models;
 using Microsoft.EntityFrameworkCore;
@@ -20,14 +21,34 @@ public class CatalogQueries(CatalogDbContext db)
                 .Select(m => new Choice(m.Id, m.Name)).ToListAsync();
         if (models.All(m => m.Value != f.Model)) f.Model = null;
 
+        var scoped = ScopeByMarkModel(db.Cars.AsNoTracking(), f);
+        var bodies = await scoped
+            .Where(c => c.Configuration.BodyType != null)
+            .Select(c => c.Configuration.BodyType!)
+            .Distinct()
+            .ToListAsync();
+        var bodyChoices = bodies.Select(b => new Choice(b, SpecCatalog.BodyTypeLabel(b))).OrderBy(c => c.Label).ToList();
+        var engineChoices = await ChoicesAsync(scoped.Select(c => c.EngineType));
+        var transmissionChoices = await ChoicesAsync(scoped.Select(c => c.Transmission));
+        var driveChoices = await ChoicesAsync(scoped.Select(c => c.Drive));
+        var optionChoices = await OptionChoicesAsync(scoped);
+
+        if (f.Mark is not null)
+        {
+            if (f.Body is not null && bodyChoices.All(c => c.Value != f.Body)) f.Body = null;
+            if (f.Engine is not null && engineChoices.All(c => c.Value != f.Engine)) f.Engine = null;
+            if (f.Transmission is not null && transmissionChoices.All(c => c.Value != f.Transmission)) f.Transmission = null;
+            if (f.Drive is not null && driveChoices.All(c => c.Value != f.Drive)) f.Drive = null;
+        }
+
         var query = Sort(Filter(CarsWithPath, f), f.Sort);
         int total, pageCount;
         List<Car> cars;
-        if (f.HasSpecFilter)
+        if (f.HasInMemoryFilter)
         {
-            var candidates = await query.Select(c => new { c.Id, c.SpecsJson }).ToListAsync();
+            var candidates = await query.Select(c => new { c.Id, c.SpecsJson, c.OptionsJson }).ToListAsync();
             var matchedIds = candidates
-                .Where(c => SpecCatalog.MatchesSpec(c.SpecsJson, f.Spec!, f.SpecValue!))
+                .Where(c => MatchesInMemoryFilters(c.SpecsJson, c.OptionsJson, f))
                 .Select(c => c.Id)
                 .ToList();
             total = matchedIds.Count;
@@ -45,18 +66,17 @@ public class CatalogQueries(CatalogDbContext db)
             cars = await query.Skip((f.Page - 1) * PageSize).Take(PageSize).ToListAsync();
         }
 
-        var bodies = await db.Configurations.Where(c => c.BodyType != null).Select(c => c.BodyType!).Distinct().ToListAsync();
-
         return new CatalogViewModel(
             f, cars, total, pageCount,
             total == 0 && !await db.Cars.AnyAsync(),
             await db.Models.AnyAsync(),
             await db.Marks.Where(m => m.Models.Any(x => x.Generations.Any(g => g.Configurations.Any(c => c.Cars.Any())))).OrderBy(m => m.Name).Select(m => new Choice(m.Id, m.Name)).ToListAsync(),
             models,
-            bodies.Select(b => new Choice(b, SpecCatalog.BodyTypeLabel(b))).OrderBy(c => c.Label).ToList(),
-            await ChoicesAsync(db.Cars.Select(c => c.EngineType)),
-            await ChoicesAsync(db.Cars.Select(c => c.Transmission)),
-            await ChoicesAsync(db.Cars.Select(c => c.Drive)));
+            bodyChoices,
+            engineChoices,
+            transmissionChoices,
+            driveChoices,
+            optionChoices);
     }
 
     public async Task<List<ExportMarkDto>> ExportAsync(CatalogFilter f, CancellationToken ct = default)
@@ -65,8 +85,8 @@ public class CatalogQueries(CatalogDbContext db)
             f.Model = null;
 
         var cars = await Sort(Filter(CarsWithPath, f), f.Sort).ToListAsync(ct);
-        if (f.HasSpecFilter)
-            cars = cars.Where(c => SpecCatalog.MatchesSpec(c.SpecsJson, f.Spec!, f.SpecValue!)).ToList();
+        if (f.HasInMemoryFilter)
+            cars = cars.Where(c => MatchesInMemoryFilters(c.SpecsJson, c.OptionsJson, f)).ToList();
         return cars
             .GroupBy(c => c.Configuration.Generation.Model.Mark.Id)
             .Select(markGroup =>
@@ -164,7 +184,8 @@ public class CatalogQueries(CatalogDbContext db)
                     s.Label,
                     specs.Select(v => SpecCatalog.Format(s, v)).ToList(),
                     s.Key,
-                    specs.Select(v => SpecCatalog.RawValue(s, v)).ToList()))
+                    specs.Select(v => SpecCatalog.RawValue(s, v)).ToList(),
+                    SpecCatalog.BestFlags(s, specs)))
                 .Where(r => r.Values.Any(v => v is not null)).ToList()))
             .Where(s => s.Rows.Count > 0).ToList();
 
@@ -203,7 +224,73 @@ public class CatalogQueries(CatalogDbContext db)
             var specKeyToken = $"\"{f.Spec}\":";
             query = query.Where(c => c.SpecsJson.Contains(specKeyToken));
         }
+        if (f.ClearanceFrom is not null || f.ClearanceTo is not null)
+            query = query.Where(c => c.SpecsJson.Contains("\"clearance\":"));
+        if (f.ConsumptionFrom is not null || f.ConsumptionTo is not null)
+            query = query.Where(c => c.SpecsJson.Contains("\"consumption_mixed\":"));
+        if (f.BootFrom is not null || f.BootTo is not null)
+            query = query.Where(c => c.SpecsJson.Contains("\"boot_volume\":"));
+        foreach (var opt in f.OptionList)
+        {
+            var token = $"\"{opt.ToLowerInvariant()}\"";
+            query = query.Where(c => c.OptionsJson.ToLower().Contains(token));
+        }
         return query;
+    }
+
+    private static IQueryable<Car> ScopeByMarkModel(IQueryable<Car> query, CatalogFilter f)
+    {
+        if (f.Mark is not null) query = query.Where(c => c.Configuration.Generation.Model.MarkId == f.Mark);
+        if (f.Model is not null) query = query.Where(c => c.Configuration.Generation.ModelId == f.Model);
+        return query;
+    }
+
+    private static bool MatchesInMemoryFilters(string specsJson, string optionsJson, CatalogFilter f)
+    {
+        if (f.OptionList.Count > 0)
+        {
+            var options = JsonSerializer.Deserialize<List<string>>(optionsJson) ?? [];
+            var set = options.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            if (!f.OptionList.All(set.Contains)) return false;
+        }
+
+        if (f.HasSpecFilter || f.HasExtraSpecRanges)
+        {
+            using var doc = JsonDocument.Parse(specsJson);
+            var root = doc.RootElement;
+            if (f.HasSpecFilter)
+            {
+                if (!root.TryGetProperty(f.Spec!, out var val)) return false;
+                var raw = SpecCatalog.RawValue(val);
+                if (raw is null || !string.Equals(raw, f.SpecValue!, StringComparison.OrdinalIgnoreCase)) return false;
+            }
+            if (!SpecCatalog.MatchesSpecRange(root, "clearance", f.ClearanceFrom, f.ClearanceTo)) return false;
+            if (!SpecCatalog.MatchesSpecRange(root, "consumption_mixed", f.ConsumptionFrom, f.ConsumptionTo)) return false;
+            if (!SpecCatalog.MatchesSpecRange(root, "boot_volume", f.BootFrom, f.BootTo)) return false;
+        }
+
+        return true;
+    }
+
+    private static async Task<List<Choice>> OptionChoicesAsync(IQueryable<Car> scoped)
+    {
+        var rawLists = await scoped
+            .Where(c => c.OptionsJson != "[]" && c.OptionsJson != "")
+            .Select(c => c.OptionsJson)
+            .Distinct()
+            .ToListAsync();
+        var keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var json in rawLists)
+        {
+            var list = JsonSerializer.Deserialize<List<string>>(json);
+            if (list is null) continue;
+            foreach (var key in list)
+                if (!string.IsNullOrWhiteSpace(key)) keys.Add(key);
+        }
+        return keys
+            .Select(k => new Choice(k, SpecCatalog.OptionLabel(k)))
+            .OrderBy(c => c.Label, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
     }
 
     private static IQueryable<Car> Sort(IQueryable<Car> query, string? sort)

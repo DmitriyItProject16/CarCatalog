@@ -59,7 +59,7 @@
             <ul>
                 @foreach (var o in group)
                 {
-                    <li>@o.Label</li>
+                    <li><a class="spec-link" href="/?options=@Uri.EscapeDataString(o.Key)" title="Показать все авто с опцией «@o.Label»">@o.Label</a></li>
                 }
             </ul>
         </section>

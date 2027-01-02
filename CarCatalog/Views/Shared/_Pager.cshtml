@@ -1,0 +1,31 @@
+@model PagerViewModel
+@if (Model.PageCount > 1)
+{
+    <nav class="pager" aria-label="Страницы">
+        @if (Model.Page > 1)
+        {
+            <a class="button" asp-action="Index" asp-all-route-data="@Model.RouteFor(Model.Page - 1)" rel="prev">Назад</a>
+        }
+        <div class="pager-pages">
+            @foreach (var p in Model.Pages())
+            {
+                if (p is null)
+                {
+                    <span class="pager-ellipsis" aria-hidden="true">…</span>
+                }
+                else if (p == Model.Page)
+                {
+                    <span class="button primary" aria-current="page">@p</span>
+                }
+                else
+                {
+                    <a class="button" asp-action="Index" asp-all-route-data="@Model.RouteFor(p.Value)">@p</a>
+                }
+            }
+        </div>
+        @if (Model.Page < Model.PageCount)
+        {
+            <a class="button" asp-action="Index" asp-all-route-data="@Model.RouteFor(Model.Page + 1)" rel="next">Дальше</a>
+        }
+    </nav>
+}

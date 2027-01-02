@@ -30,11 +30,32 @@
   const write = ids => { localStorage.setItem(KEY, JSON.stringify(ids)); render(); };
 
   const page = document.querySelector('[data-compare-ids]');
-  if (page) write(page.dataset.compareIds.split(','));
-  else if (document.querySelector('[data-compare-empty]')) {
+  const sameList = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  if (page) {
+    const pageIds = page.dataset.compareIds.split(',').filter(Boolean);
+    const saveBtn = document.querySelector('[data-compare-save]');
+    const updateSave = () => {
+      if (saveBtn) saveBtn.hidden = sameList(pageIds, read());
+    };
+    updateSave();
+    saveBtn?.addEventListener('click', () => {
+      write(pageIds.slice(0, MAX));
+      updateSave();
+      say('Список сравнения сохранён.');
+    });
+    document.querySelector('[data-compare-clear]')?.addEventListener('click', () => {
+      if (sameList(pageIds, read())) write([]);
+    });
+    page.parentElement?.addEventListener('click', e => {
+      const rem = e.target.closest('[data-compare-remove]');
+      if (!rem) return;
+      if (sameList(pageIds, read())) {
+        write(read().filter(x => x !== rem.dataset.compareRemove));
+      }
+    });
+  } else if (document.querySelector('[data-compare-empty]')) {
     const asked = new URLSearchParams(location.search).has('ids');
-    if (asked) write([]);
-    else if (read().length) location.replace(url(read()));
+    if (!asked && read().length) location.replace(url(read()));
   }
   render();
   addEventListener('storage', render);
